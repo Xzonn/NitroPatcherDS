@@ -346,16 +346,17 @@ void upper() {
                 if (index)
                     pixels[(y + 42) * 256 + x + 8] = state.banner.palette[index] | BIT(15);
             }
-        static const char* const titleLanguages[] = {"ja", "en", "fr", "de", "it", "es", "zh", "ko"};
-        const auto& code = languageCodes[currentLanguage()];
         int count = state.banner.version >= 3 ? 8 : (state.banner.version == 2 ? 7 : 6);
-        int language = 0;
-        for (int index = 0; index < count; index++)
-            if (code == titleLanguages[index] || (index == 6 && code.compare(0, 3, "zh-") == 0))
-                language = index;
+        int language = PersonalData->language;
+        if (language >= count || !state.titles[language][0]) {
+            language = 0;
+            while (language < count && !state.titles[language][0])
+                language++;
+        }
         std::u16string title;
-        for (int index = 0; index < 128 && state.titles[language][index]; index++)
-            title += state.titles[language][index];
+        if (language < count)
+            for (int index = 0; index < 128 && state.titles[language][index]; index++)
+                title += state.titles[language][index];
         auto lines = wrap(title, 200);
         int y = 42;
         for (size_t index = 0; index < lines.size() && y < 148; index++) {
