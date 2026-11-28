@@ -3,6 +3,7 @@
 #include <cstring>
 #include <cstddef>
 #include <cstdlib>
+#include "fmt/format.h"
 #ifdef ARM9
 #include <nds.h>
 #include <malloc.h>
@@ -21,7 +22,7 @@ struct DeltaOutput {
     uint32_t adler = 1;
     uint32_t size = 0, buffered = 0, notified = 0;
     size_t budget = 0, allocated = 0;
-    bool exhausted = false;
+    bool exhausted = false, checksumMismatch = false;
     std::string label;
     uint32_t chunk;
     std::vector<uint8_t> buffer, literals, history;
@@ -160,7 +161,11 @@ static int emit(xd3_stream* stream, const xd3_hinst* instruction, const uint8_t*
     return 0;
 }
 
-static uint32_t checksum(xd3_stream* stream) { return static_cast<DeltaOutput*>(stream->opaque)->adler; }
+static uint32_t checksum(xd3_stream* stream) {
+    auto& output = *static_cast<DeltaOutput*>(stream->opaque);
+    output.checksumMismatch = output.adler != stream->dec_adler32;
+    return output.adler;
+}
 
 struct alignas(std::max_align_t) DeltaAllocation {
     size_t length;
@@ -232,6 +237,9 @@ std::shared_ptr<Map> applyDelta(Workspace& work, SourcePtr source, SourcePtr inp
     auto reject = [&](const char* message) -> std::shared_ptr<Map> {
         work.error = std::string("Cannot decode VCDIFF: ") +
                      (output.exhausted ? "Decoder memory budget exceeded" : message) + " | " + label;
+        if (output.checksumMismatch)
+            work.error +=
+                fmt::format("\nActual: Adler32 {:08X}\nExpected: Adler32 {:08X}", output.adler, stream.dec_adler32);
         return nullptr;
     };
     xd3_source original = {};

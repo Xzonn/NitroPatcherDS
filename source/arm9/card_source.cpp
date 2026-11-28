@@ -1,6 +1,7 @@
 #include "card_source.h"
 #include <nds.h>
 #include <cstring>
+#include "fmt/format.h"
 
 extern "C" {
 #include "read_card.h"
@@ -51,8 +52,10 @@ struct GameCard final : np3d::Source {
         uint32_t code;
         std::memcpy(&code, header.gameCode, sizeof(code));
         encrypt_arm9(code, secure.data());
-        if (swiCRC16(0xffff, secure.data(), secure.size()) != header.secureCRC16) {
-            error = "Game Card secure area checksum mismatch";
+        auto actualCrc = swiCRC16(0xffff, secure.data(), secure.size());
+        if (actualCrc != header.secureCRC16) {
+            error = fmt::format("Game Card secure area checksum mismatch\nActual: CRC16 {:04X}\nExpected: CRC16 {:04X}",
+                                actualCrc, header.secureCRC16);
             return;
         }
         if (!isDSiMode())

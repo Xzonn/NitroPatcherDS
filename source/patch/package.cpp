@@ -1,5 +1,6 @@
 #include "package.h"
 #include <cerrno>
+#include "fmt/format.h"
 
 namespace np3d {
 
@@ -19,6 +20,7 @@ static size_t readArchive(void* opaque, mz_uint64 offset, void* output, size_t l
 Package::Package(const std::string& path) {
     logPreparation("ZIP open begin " + path);
     require(mz_zip_reader_init_file(&archive, path.c_str(), 0), "Cannot open XZP archive");
+    std::unique_ptr<mz_zip_archive, decltype(&mz_zip_reader_end)> opened(&archive, mz_zip_reader_end);
 #if NP3D_PREPARE_TRACE
     reader = archive.m_pRead;
     readOpaque = archive.m_pIO_opaque;
@@ -57,15 +59,12 @@ Package::Package(const std::string& path) {
         auto data = bytes("metadata.json");
         metadata = readPatchMetadata(std::string(data.begin(), data.end()));
     }
+    opened.release();
 }
 
 Package::Package(const std::string& path, Workspace& directory) : Package(path) { work = &directory; }
 
-Package::~Package() {
-    NP3D_PREPARE_LOG("ZIP close begin");
-    require(mz_zip_reader_end(&archive), "Cannot close XZP archive");
-    NP3D_PREPARE_LOG("ZIP close done");
-}
+Package::~Package() { mz_zip_reader_end(&archive); }
 
 bool Package::has(const std::string& name) const { return entries.find(normalize(name)) != entries.end(); }
 
@@ -90,7 +89,10 @@ struct Entry final : Source {
         logPreparation("EXTRACT begin name=" + name + " bytes=" + std::to_string(size));
         iterator = mz_zip_reader_extract_iter_new(&package.archive, found->second.index, 0);
         require(iterator, "Cannot initialize XZP extraction: " + name);
+        std::unique_ptr<mz_zip_reader_extract_iter_state, decltype(&mz_zip_reader_extract_iter_free)> opened(
+            iterator, mz_zip_reader_extract_iter_free);
         progress("Extracting patch file", 0, size, true, name.c_str());
+        opened.release();
     }
     ~Entry() {
         if (iterator)
@@ -109,10 +111,16 @@ struct Entry final : Source {
     void verify() {
         uint8_t byte;
         require(position == size && mz_zip_reader_extract_iter_read(iterator, &byte, 1) == 0, "Incomplete XZP entry");
+        auto actualCrc = iterator->file_crc32;
+        auto expectedCrc = iterator->file_stat.m_crc32;
         mz_bool verified = mz_zip_reader_extract_iter_free(iterator);
         iterator = nullptr;
-        if (!verified)
-            fail("Cannot verify XZP entry: " + name);
+        if (!verified) {
+            std::string error = "Cannot verify XZP entry: " + name;
+            if (actualCrc != expectedCrc)
+                error += fmt::format("\nActual: CRC32 {:08X}\nExpected: CRC32 {:08X}", actualCrc, expectedCrc);
+            fail(error);
+        }
         logPreparation("EXTRACT done name=" + name + " bytes=" + std::to_string(position));
     }
 };

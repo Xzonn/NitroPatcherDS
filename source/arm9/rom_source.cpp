@@ -2,6 +2,7 @@
 #include "saveMap.h"
 #include <cstring>
 #include <sys/stat.h>
+#include "fmt/format.h"
 
 np3d::SourcePtr openRomFile(const std::string& path, sNDSHeader& header, std::string& error) {
     struct stat info;
@@ -12,8 +13,10 @@ np3d::SourcePtr openRomFile(const std::string& path, sNDSHeader& header, std::st
     }
     auto rom = std::make_shared<np3d::Disk>(path);
     rom->read(0, &header, sizeof(header));
-    if (swiCRC16(0xffff, &header, 0x15e) != header.headerCRC16) {
-        error = "ROM header checksum mismatch.";
+    auto actualCrc = swiCRC16(0xffff, &header, 0x15e);
+    if (actualCrc != header.headerCRC16) {
+        error = fmt::format("ROM header checksum mismatch.\nActual: CRC16 {:04X}\nExpected: CRC16 {:04X}", actualCrc,
+                            header.headerCRC16);
         return nullptr;
     }
     if (header.unitCode != 0 && header.unitCode != 2) {

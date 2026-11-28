@@ -22,12 +22,12 @@ static Json readJson(const std::string& path) {
 static void writeJson(const std::string& path, const cJSON* json) {
     char* text = cJSON_PrintUnformatted(json);
     require(text, "Cannot serialize cache metadata");
+    std::unique_ptr<char, decltype(&cJSON_free)> serialized(text, cJSON_free);
     {
         Disk output(path + ".new", "wb");
         output.write(0, text, std::strlen(text));
         output.sync();
     }
-    cJSON_free(text);
     if (exists(path))
         require(unlink(path.c_str()) == 0, "Cannot replace " + path);
     require(std::rename((path + ".new").c_str(), path.c_str()) == 0, "Cannot publish " + path);
@@ -118,6 +118,7 @@ static void updatePatchIndex(const std::string& root, const std::string& rom, co
         return;
     DIR* entries = opendir(directory.c_str());
     require(entries, "Cannot read patch cache index");
+    std::unique_ptr<DIR, decltype(&closedir)> opened(entries, closedir);
     bool referenced = false;
     while (dirent* entry = readdir(entries)) {
         std::string name = entry->d_name;
@@ -128,7 +129,7 @@ static void updatePatchIndex(const std::string& root, const std::string& rom, co
         if (text(other.get(), "patchCrc32") == previous)
             referenced = true;
     }
-    require(closedir(entries) == 0, "Cannot close patch cache index");
+    require(closedir(opened.release()) == 0, "Cannot close patch cache index");
     if (!referenced)
         removeTree(root + "/cache/" + rom + "/" + previous);
 }
@@ -183,6 +184,7 @@ std::vector<std::string> listPatches(const std::string& root) {
     makeDirectory(root + "/patches");
     DIR* directory = opendir((root + "/patches").c_str());
     require(directory, "Cannot open patches directory");
+    std::unique_ptr<DIR, decltype(&closedir)> opened(directory, closedir);
     std::vector<std::string> result;
     while (dirent* entry = readdir(directory)) {
         std::string name = entry->d_name;
@@ -190,7 +192,7 @@ std::vector<std::string> listPatches(const std::string& root) {
         if (extension == ".xzp" || extension == ".zip" || isDeltaPatch(name))
             result.push_back(root + "/patches/" + name);
     }
-    require(closedir(directory) == 0, "Cannot close patches directory");
+    require(closedir(opened.release()) == 0, "Cannot close patches directory");
     std::sort(result.begin(), result.end());
     return result;
 }
@@ -274,6 +276,7 @@ Prepared prepare(SourcePtr card, const std::string& path, const std::string& roo
                 if (!skipRomMd5 && package.has("md5.txt")) {
                     auto bytes = package.bytes("md5.txt");
                     std::string content(bytes.begin(), bytes.end());
+                    std::string expectedMd5;
                     bool matched = false;
                     for (size_t first = 0; first <= content.size();) {
                         size_t end = content.find('\n', first);
@@ -284,6 +287,7 @@ Prepared prepare(SourcePtr card, const std::string& path, const std::string& roo
                         if (begin != std::string::npos && line[begin] != '#') {
                             line = line.substr(begin, line.find_last_not_of(" \t\r\n") - begin + 1);
                             require(line.size() == 32, "Invalid md5.txt in XZP");
+                            expectedMd5 += "\n" + normalize(line);
                             if (normalize(line) == romMd5) {
                                 matched = true;
                                 break;
@@ -294,7 +298,8 @@ Prepared prepare(SourcePtr card, const std::string& path, const std::string& roo
                         first = end + 1;
                     }
                     if (!matched) {
-                        error = "XZP does not match this Game Card (MD5 mismatch)";
+                        error = "XZP does not match this Game Card (MD5 mismatch)\nActual: MD5 " + romMd5 +
+                                "\nExpected: MD5" + expectedMd5;
                         mismatch = true;
                         return false;
                     }
@@ -454,6 +459,7 @@ Prepared prepare(SourcePtr card, const std::vector<std::string>& paths, const st
                 if (!skipRomMd5 && package.has("md5.txt")) {
                     auto bytes = package.bytes("md5.txt");
                     std::string content(bytes.begin(), bytes.end());
+                    std::string expectedMd5;
                     bool found = false;
                     for (size_t first = 0; first <= content.size();) {
                         size_t end = content.find('\n', first);
@@ -464,6 +470,7 @@ Prepared prepare(SourcePtr card, const std::vector<std::string>& paths, const st
                         if (begin != std::string::npos && line[begin] != '#') {
                             line = line.substr(begin, line.find_last_not_of(" \t\r\n") - begin + 1);
                             require(line.size() == 32, "Invalid md5.txt in XZP");
+                            expectedMd5 += "\n" + normalize(line);
                             if (normalize(line) == inputMd5) {
                                 found = true;
                                 break;
@@ -474,7 +481,9 @@ Prepared prepare(SourcePtr card, const std::vector<std::string>& paths, const st
                         first = end + 1;
                     }
                     if (!found) {
-                        error = "XZP does not match the current input in the selected patch sequence (MD5 mismatch)";
+                        error =
+                            "XZP does not match the current input in the selected patch sequence (MD5 mismatch)\nActual: MD5 " +
+                            inputMd5 + "\nExpected: MD5" + expectedMd5;
                         mismatch = true;
                         return false;
                     }

@@ -37,7 +37,7 @@ CPPFLAGS += -DMINIZ_NO_DEFLATE_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES
 CPPFLAGS += -DXD3_ENCODER=0 -DXD3_USE_LARGEFILE64=0 -DXD3_USE_LARGESIZET=0 -DHAVE_ALIGNED_ACCESS_REQUIRED=1
 CPPFLAGS += -DSECONDARY_DJW=1 -DHAVE_LZMA_H=1
 CPPFLAGS += -DSIZEOF_SIZE_T=__SIZEOF_SIZE_T__ -DSIZEOF_UNSIGNED_INT=__SIZEOF_INT__ -DSIZEOF_UNSIGNED_LONG=__SIZEOF_LONG__ -DSIZEOF_UNSIGNED_LONG_LONG=__SIZEOF_LONG_LONG__
-CFLAGS := -O2 -g -Wall -ffunction-sections -fdata-sections $(ARCH)
+CFLAGS := -O2 -g -Wall -ffunction-sections -fdata-sections -funwind-tables $(ARCH)
 CXXFLAGS := $(CFLAGS) -std=gnu++17 -fexceptions
 VPATH := $(CURDIR):$(COMMON):$(MINIZ):$(XDELTA):$(CJSON):$(MBEDTLS)/library:$(MD4C):$(ROOT)/vendor/BlzHelper/native
 CFILES := miniz.c miniz_zip.c miniz_tinfl.c cJSON.c xdelta3.c md5.c sha1.c sha256.c md.c aes.c platform_util.c md4c.c entity.c

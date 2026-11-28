@@ -44,7 +44,6 @@ class FileTable {
     std::vector<SourcePtr> sources;
     uint32_t count = 0, age = 0;
     void reserve(uint32_t rows, uint32_t bytes);
-    void flush();
     void flush(Page& page);
     void load(uint32_t index);
     Record record(uint32_t index);
@@ -56,7 +55,7 @@ class FileTable {
     FileTable(Workspace& work, SourcePtr input);
     FileTable(FileTable&&) = default;
     FileTable(const FileTable&) = delete;
-    ~FileTable();
+    ~FileTable() = default;
     uint32_t size() const { return count; }
     FileEntry get(uint32_t index);
     std::string name(uint32_t index);

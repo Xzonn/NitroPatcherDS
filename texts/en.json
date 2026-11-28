@@ -218,8 +218,8 @@
   {
     "index": 37,
     "key": "error.fatal_body",
-    "original": "Record the error details and reopen the app.",
-    "translation": "Record the error details and reopen the app."
+    "original": "The current operation stopped. Press B to return and select a game again.",
+    "translation": "The current operation stopped. Press B to return and select a game again."
   },
   {
     "index": 38,
@@ -802,5 +802,2291 @@
     "key": "common.default",
     "original": "Default",
     "translation": "Default"
+  },
+  {
+    "index": 10001,
+    "key": "error.message.card_reset",
+    "original": "Cannot reset the Game Card",
+    "translation": "Cannot reset the Game Card"
+  },
+  {
+    "index": 10002,
+    "key": "error.message.card_dsi_mode",
+    "original": "This Game Card requires DSi mode.",
+    "translation": "This Game Card requires DSi mode."
+  },
+  {
+    "index": 10003,
+    "key": "error.message.card_initialize",
+    "original": "Cannot initialize Game Card for patch preparation",
+    "translation": "Cannot initialize Game Card for patch preparation"
+  },
+  {
+    "index": 10004,
+    "key": "error.message.card_size",
+    "original": "Game Card exceeds supported ROM size",
+    "translation": "Game Card exceeds supported ROM size"
+  },
+  {
+    "index": 10005,
+    "key": "error.message.card_secure_checksum",
+    "original": "Game Card secure area checksum mismatch",
+    "translation": "Game Card secure area checksum mismatch"
+  },
+  {
+    "index": 10006,
+    "key": "error.message.card_read_range",
+    "original": "Read outside Game Card",
+    "translation": "Read outside Game Card"
+  },
+  {
+    "index": 10007,
+    "key": "error.message.card_dsi_read",
+    "original": "Reading DSi cartridge regions requires DSi mode",
+    "translation": "Reading DSi cartridge regions requires DSi mode"
+  },
+  {
+    "index": 10008,
+    "key": "error.message.card_banner_checksum",
+    "original": "Game Card banner checksum mismatch",
+    "translation": "Game Card banner checksum mismatch"
+  },
+  {
+    "index": 10009,
+    "key": "error.message.rom_open",
+    "original": "Cannot open this Nintendo DS ROM.",
+    "translation": "Cannot open this Nintendo DS ROM."
+  },
+  {
+    "index": 10010,
+    "key": "error.message.rom_header_checksum",
+    "original": "ROM header checksum mismatch.",
+    "translation": "ROM header checksum mismatch."
+  },
+  {
+    "index": 10011,
+    "key": "error.message.rom_dsi_unsupported",
+    "original": "DSi-exclusive ROMs and DSiWare are unsupported.",
+    "translation": "DSi-exclusive ROMs and DSiWare are unsupported."
+  },
+  {
+    "index": 10012,
+    "key": "error.message.rom_save_type",
+    "original": "Unknown save type for this ROM.",
+    "translation": "Unknown save type for this ROM."
+  },
+  {
+    "index": 10013,
+    "key": "error.message.rom_save_create",
+    "original": "Cannot create ROM save file.",
+    "translation": "Cannot create ROM save file."
+  },
+  {
+    "index": 10014,
+    "key": "error.message.source_path_length",
+    "original": "Source ROM path is too long.",
+    "translation": "Source ROM path is too long."
+  },
+  {
+    "index": 10015,
+    "key": "error.message.return_path_length",
+    "original": "App path is too long for returning from a game.",
+    "translation": "App path is too long for returning from a game."
+  },
+  {
+    "index": 10016,
+    "key": "error.message.cache_path_length",
+    "original": "Cache path exceeds launch descriptor capacity",
+    "translation": "Cache path exceeds launch descriptor capacity"
+  },
+  {
+    "index": 10017,
+    "key": "error.message.launch_file",
+    "original": "Cannot locate launch file: {detail}",
+    "translation": "Cannot locate launch file: {detail}"
+  },
+  {
+    "index": 10018,
+    "key": "error.message.launch_game",
+    "original": "Cannot start patched game: {detail}",
+    "translation": "Cannot start patched game: {detail}"
+  },
+  {
+    "index": 10019,
+    "key": "error.message.card_prefix_replace",
+    "original": "Cannot replace card prefix",
+    "translation": "Cannot replace card prefix"
+  },
+  {
+    "index": 10020,
+    "key": "error.message.card_prefix_publish",
+    "original": "Cannot publish card prefix",
+    "translation": "Cannot publish card prefix"
+  },
+  {
+    "index": 10021,
+    "key": "error.message.resource_replace",
+    "original": "Cannot replace launch resource",
+    "translation": "Cannot replace launch resource"
+  },
+  {
+    "index": 10022,
+    "key": "error.message.resource_publish",
+    "original": "Cannot publish launch resource",
+    "translation": "Cannot publish launch resource"
+  },
+  {
+    "index": 10023,
+    "key": "error.message.resource_version_replace",
+    "original": "Cannot replace launch resource version",
+    "translation": "Cannot replace launch resource version"
+  },
+  {
+    "index": 10024,
+    "key": "error.message.resource_version_publish",
+    "original": "Cannot publish launch resource version",
+    "translation": "Cannot publish launch resource version"
+  },
+  {
+    "index": 10025,
+    "key": "error.message.patch_memory",
+    "original": "Not enough memory to prepare this patch",
+    "translation": "Not enough memory to prepare this patch"
+  },
+  {
+    "index": 10026,
+    "key": "error.message.card_md5",
+    "original": "XZP does not match this Game Card (MD5 mismatch)",
+    "translation": "XZP does not match this Game Card (MD5 mismatch)"
+  },
+  {
+    "index": 10027,
+    "key": "error.message.sequence_md5",
+    "original": "XZP does not match the current input in the selected patch sequence (MD5 mismatch)",
+    "translation": "XZP does not match the current input in the selected patch sequence (MD5 mismatch)"
+  },
+  {
+    "index": 10101,
+    "key": "error.message.file_open",
+    "original": "Cannot open {detail}",
+    "translation": "Cannot open {detail}"
+  },
+  {
+    "index": 10102,
+    "key": "error.message.file_close",
+    "original": "Cannot close {detail}",
+    "translation": "Cannot close {detail}"
+  },
+  {
+    "index": 10103,
+    "key": "error.message.file_read",
+    "original": "Cannot read {detail}",
+    "translation": "Cannot read {detail}"
+  },
+  {
+    "index": 10104,
+    "key": "error.message.file_write",
+    "original": "Cannot write {detail}",
+    "translation": "Cannot write {detail}"
+  },
+  {
+    "index": 10105,
+    "key": "error.message.file_seek",
+    "original": "Cannot seek {detail}",
+    "translation": "Cannot seek {detail}"
+  },
+  {
+    "index": 10106,
+    "key": "error.message.file_flush",
+    "original": "Cannot flush {detail}",
+    "translation": "Cannot flush {detail}"
+  },
+  {
+    "index": 10107,
+    "key": "error.message.file_sync",
+    "original": "Cannot sync {detail}",
+    "translation": "Cannot sync {detail}"
+  },
+  {
+    "index": 10108,
+    "key": "error.message.file_inspect",
+    "original": "Cannot inspect {detail}",
+    "translation": "Cannot inspect {detail}"
+  },
+  {
+    "index": 10109,
+    "key": "error.message.file_remove",
+    "original": "Cannot remove {detail}",
+    "translation": "Cannot remove {detail}"
+  },
+  {
+    "index": 10110,
+    "key": "error.message.file_replace",
+    "original": "Cannot replace {detail}",
+    "translation": "Cannot replace {detail}"
+  },
+  {
+    "index": 10111,
+    "key": "error.message.file_publish",
+    "original": "Cannot publish {detail}",
+    "translation": "Cannot publish {detail}"
+  },
+  {
+    "index": 10112,
+    "key": "error.message.file_size",
+    "original": "Invalid file size: {detail}",
+    "translation": "Invalid file size: {detail}"
+  },
+  {
+    "index": 10113,
+    "key": "error.message.file_read_range",
+    "original": "Read outside {detail}",
+    "translation": "Read outside {detail}"
+  },
+  {
+    "index": 10114,
+    "key": "error.message.directory_create",
+    "original": "Cannot create directory {detail}",
+    "translation": "Cannot create directory {detail}"
+  },
+  {
+    "index": 10115,
+    "key": "error.message.directory_expected",
+    "original": "Expected directory {detail}",
+    "translation": "Expected directory {detail}"
+  },
+  {
+    "index": 10116,
+    "key": "error.message.directory_open",
+    "original": "Cannot open directory {detail}",
+    "translation": "Cannot open directory {detail}"
+  },
+  {
+    "index": 10117,
+    "key": "error.message.directory_close",
+    "original": "Cannot close directory {detail}",
+    "translation": "Cannot close directory {detail}"
+  },
+  {
+    "index": 10118,
+    "key": "error.message.directory_remove",
+    "original": "Cannot remove directory {detail}",
+    "translation": "Cannot remove directory {detail}"
+  },
+  {
+    "index": 10119,
+    "key": "error.message.output_size",
+    "original": "Output exceeds ROM size limit",
+    "translation": "Output exceeds ROM size limit"
+  },
+  {
+    "index": 10120,
+    "key": "error.message.cached_read_range",
+    "original": "Read outside cached source",
+    "translation": "Read outside cached source"
+  },
+  {
+    "index": 10121,
+    "key": "error.message.slice_range",
+    "original": "Slice outside source",
+    "translation": "Slice outside source"
+  },
+  {
+    "index": 10122,
+    "key": "error.message.slice_read_range",
+    "original": "Read outside source slice",
+    "translation": "Read outside source slice"
+  },
+  {
+    "index": 10123,
+    "key": "error.message.mapping_format",
+    "original": "Unsupported cache mapping format",
+    "translation": "Unsupported cache mapping format"
+  },
+  {
+    "index": 10124,
+    "key": "error.message.mapping_incomplete",
+    "original": "Incomplete cache mapping",
+    "translation": "Incomplete cache mapping"
+  },
+  {
+    "index": 10125,
+    "key": "error.message.virtual_rom_incomplete",
+    "original": "Incomplete virtual ROM",
+    "translation": "Incomplete virtual ROM"
+  },
+  {
+    "index": 10126,
+    "key": "error.message.mapping_index",
+    "original": "Mapping entry outside table",
+    "translation": "Mapping entry outside table"
+  },
+  {
+    "index": 10127,
+    "key": "error.message.mapping_range",
+    "original": "Invalid cache mapping range",
+    "translation": "Invalid cache mapping range"
+  },
+  {
+    "index": 10128,
+    "key": "error.message.mapping_source",
+    "original": "Invalid cache data source",
+    "translation": "Invalid cache data source"
+  },
+  {
+    "index": 10129,
+    "key": "error.message.virtual_rom_address",
+    "original": "Address outside virtual ROM",
+    "translation": "Address outside virtual ROM"
+  },
+  {
+    "index": 10130,
+    "key": "error.message.mapping_gap",
+    "original": "Virtual ROM mapping has a gap",
+    "translation": "Virtual ROM mapping has a gap"
+  },
+  {
+    "index": 10131,
+    "key": "error.message.virtual_rom_size",
+    "original": "Virtual ROM exceeds size limit",
+    "translation": "Virtual ROM exceeds size limit"
+  },
+  {
+    "index": 10132,
+    "key": "error.message.copy_range",
+    "original": "Copy outside source",
+    "translation": "Copy outside source"
+  },
+  {
+    "index": 10133,
+    "key": "error.message.mapping_unregistered",
+    "original": "Unregistered mapping source",
+    "translation": "Unregistered mapping source"
+  },
+  {
+    "index": 10134,
+    "key": "error.message.virtual_rom_read_range",
+    "original": "Read outside virtual ROM",
+    "translation": "Read outside virtual ROM"
+  },
+  {
+    "index": 10135,
+    "key": "error.message.cache_fill",
+    "original": "Invalid cache fill byte",
+    "translation": "Invalid cache fill byte"
+  },
+  {
+    "index": 10136,
+    "key": "error.message.cache_source_range",
+    "original": "Cache source outside file",
+    "translation": "Cache source outside file"
+  },
+  {
+    "index": 10137,
+    "key": "error.message.digest_initialize",
+    "original": "Cannot initialize digest",
+    "translation": "Cannot initialize digest"
+  },
+  {
+    "index": 10138,
+    "key": "error.message.digest_update",
+    "original": "Cannot update digest",
+    "translation": "Cannot update digest"
+  },
+  {
+    "index": 10139,
+    "key": "error.message.digest_finish",
+    "original": "Cannot finish digest",
+    "translation": "Cannot finish digest"
+  },
+  {
+    "index": 10140,
+    "key": "error.message.digest_calculate",
+    "original": "Cannot calculate digest",
+    "translation": "Cannot calculate digest"
+  },
+  {
+    "index": 10141,
+    "key": "error.message.filename_conversion",
+    "original": "Cannot initialize filename conversion",
+    "translation": "Cannot initialize filename conversion"
+  },
+  {
+    "index": 10142,
+    "key": "error.message.filename_encoding",
+    "original": "Invalid filename encoding",
+    "translation": "Invalid filename encoding"
+  },
+  {
+    "index": 10143,
+    "key": "error.message.filename_converter_close",
+    "original": "Cannot close filename converter",
+    "translation": "Cannot close filename converter"
+  },
+  {
+    "index": 10201,
+    "key": "error.message.xzp_open",
+    "original": "Cannot open XZP archive",
+    "translation": "Cannot open XZP archive"
+  },
+  {
+    "index": 10202,
+    "key": "error.message.xzp_count",
+    "original": "XZP contains too many entries",
+    "translation": "XZP contains too many entries"
+  },
+  {
+    "index": 10203,
+    "key": "error.message.xzp_directory",
+    "original": "Cannot read XZP directory",
+    "translation": "Cannot read XZP directory"
+  },
+  {
+    "index": 10204,
+    "key": "error.message.xzp_compression",
+    "original": "Unsupported XZP compression or encryption",
+    "translation": "Unsupported XZP compression or encryption"
+  },
+  {
+    "index": 10205,
+    "key": "error.message.xzp_size",
+    "original": "XZP uncompressed size exceeds limit",
+    "translation": "XZP uncompressed size exceeds limit"
+  },
+  {
+    "index": 10206,
+    "key": "error.message.xzp_close",
+    "original": "Cannot close XZP archive",
+    "translation": "Cannot close XZP archive"
+  },
+  {
+    "index": 10207,
+    "key": "error.message.xzp_entry_missing",
+    "original": "Missing XZP entry: {detail}",
+    "translation": "Missing XZP entry: {detail}"
+  },
+  {
+    "index": 10208,
+    "key": "error.message.xzp_extract",
+    "original": "Cannot initialize XZP extraction: {detail}",
+    "translation": "Cannot initialize XZP extraction: {detail}"
+  },
+  {
+    "index": 10209,
+    "key": "error.message.xzp_read_order",
+    "original": "Nonsequential XZP entry read",
+    "translation": "Nonsequential XZP entry read"
+  },
+  {
+    "index": 10210,
+    "key": "error.message.xzp_decode",
+    "original": "Cannot decode XZP entry: {detail}",
+    "translation": "Cannot decode XZP entry: {detail}"
+  },
+  {
+    "index": 10211,
+    "key": "error.message.xzp_incomplete",
+    "original": "Incomplete XZP entry",
+    "translation": "Incomplete XZP entry"
+  },
+  {
+    "index": 10212,
+    "key": "error.message.xzp_verify",
+    "original": "Cannot verify XZP entry: {detail}",
+    "translation": "Cannot verify XZP entry: {detail}"
+  },
+  {
+    "index": 10213,
+    "key": "error.message.xzp_version_field",
+    "original": "metadata.json formatVersion must be a positive safe integer",
+    "translation": "metadata.json formatVersion must be a positive safe integer"
+  },
+  {
+    "index": 10214,
+    "key": "error.message.xzp_version",
+    "original": "Unsupported XZP format version",
+    "translation": "Unsupported XZP format version"
+  },
+  {
+    "index": 10215,
+    "key": "error.message.patch_readme",
+    "original": "Cannot read patch README",
+    "translation": "Cannot read patch README"
+  },
+  {
+    "index": 10216,
+    "key": "error.message.patch_info_encoding",
+    "original": "Patch information is not UTF-8",
+    "translation": "Patch information is not UTF-8"
+  },
+  {
+    "index": 10217,
+    "key": "error.message.cache_metadata",
+    "original": "Cannot serialize cache metadata",
+    "translation": "Cannot serialize cache metadata"
+  },
+  {
+    "index": 10218,
+    "key": "error.message.card_identity",
+    "original": "Invalid card identity cache",
+    "translation": "Invalid card identity cache"
+  },
+  {
+    "index": 10219,
+    "key": "error.message.cached_digest",
+    "original": "Invalid cached ROM digest",
+    "translation": "Invalid cached ROM digest"
+  },
+  {
+    "index": 10220,
+    "key": "error.message.cache_index",
+    "original": "Invalid patch cache index",
+    "translation": "Invalid patch cache index"
+  },
+  {
+    "index": 10221,
+    "key": "error.message.cache_identity",
+    "original": "Invalid patch cache identity",
+    "translation": "Invalid patch cache identity"
+  },
+  {
+    "index": 10222,
+    "key": "error.message.cache_index_read",
+    "original": "Cannot read patch cache index",
+    "translation": "Cannot read patch cache index"
+  },
+  {
+    "index": 10223,
+    "key": "error.message.cache_index_close",
+    "original": "Cannot close patch cache index",
+    "translation": "Cannot close patch cache index"
+  },
+  {
+    "index": 10224,
+    "key": "error.message.patches_open",
+    "original": "Cannot open patches directory",
+    "translation": "Cannot open patches directory"
+  },
+  {
+    "index": 10225,
+    "key": "error.message.patches_close",
+    "original": "Cannot close patches directory",
+    "translation": "Cannot close patches directory"
+  },
+  {
+    "index": 10226,
+    "key": "error.message.patch_location",
+    "original": "Place patches in nitro-patcher/patches",
+    "translation": "Place patches in nitro-patcher/patches"
+  },
+  {
+    "index": 10227,
+    "key": "error.message.cache_recover",
+    "original": "Cannot recover completed cache",
+    "translation": "Cannot recover completed cache"
+  },
+  {
+    "index": 10228,
+    "key": "error.message.patch_md5_file",
+    "original": "Invalid md5.txt in XZP",
+    "translation": "Invalid md5.txt in XZP"
+  },
+  {
+    "index": 10229,
+    "key": "error.message.cache_publish",
+    "original": "Cannot publish prepared cache",
+    "translation": "Cannot publish prepared cache"
+  },
+  {
+    "index": 10230,
+    "key": "error.message.cached_rom_length",
+    "original": "Invalid cached ROM length",
+    "translation": "Invalid cached ROM length"
+  },
+  {
+    "index": 10231,
+    "key": "error.message.patch_selection_empty",
+    "original": "No patches selected",
+    "translation": "No patches selected"
+  },
+  {
+    "index": 10301,
+    "key": "error.message.overlay_table_replacement",
+    "original": "Invalid replacement overlay table",
+    "translation": "Invalid replacement overlay table"
+  },
+  {
+    "index": 10302,
+    "key": "error.message.nitrofs_path",
+    "original": "Invalid NitroFS path: {detail}",
+    "translation": "Invalid NitroFS path: {detail}"
+  },
+  {
+    "index": 10303,
+    "key": "error.message.fnt_depth",
+    "original": "FNT directory depth exceeds 256",
+    "translation": "FNT directory depth exceeds 256"
+  },
+  {
+    "index": 10304,
+    "key": "error.message.rom_file_conflict",
+    "original": "ROM path conflicts with a file: {detail}",
+    "translation": "ROM path conflicts with a file: {detail}"
+  },
+  {
+    "index": 10305,
+    "key": "error.message.rom_directory_conflict",
+    "original": "ROM path conflicts with a directory: {detail}",
+    "translation": "ROM path conflicts with a directory: {detail}"
+  },
+  {
+    "index": 10306,
+    "key": "error.message.fnt_count",
+    "original": "FNT directory count exceeds 4096",
+    "translation": "FNT directory count exceeds 4096"
+  },
+  {
+    "index": 10307,
+    "key": "error.message.file_id_limit",
+    "original": "Filesystem file IDs exceed 0xEFFF",
+    "translation": "Filesystem file IDs exceed 0xEFFF"
+  },
+  {
+    "index": 10308,
+    "key": "error.message.virtual_rom_write_range",
+    "original": "Write outside virtual ROM",
+    "translation": "Write outside virtual ROM"
+  },
+  {
+    "index": 10309,
+    "key": "error.message.secure_area_truncated",
+    "original": "Secure area is truncated",
+    "translation": "Secure area is truncated"
+  },
+  {
+    "index": 10310,
+    "key": "error.message.banner_truncated",
+    "original": "Animated banner is truncated",
+    "translation": "Animated banner is truncated"
+  },
+  {
+    "index": 10311,
+    "key": "error.message.dsi_file_missing",
+    "original": "Missing DSi file: {detail}",
+    "translation": "Missing DSi file: {detail}"
+  },
+  {
+    "index": 10312,
+    "key": "error.message.arm9_secure_truncated",
+    "original": "ARM9 secure area is truncated",
+    "translation": "ARM9 secure area is truncated"
+  },
+  {
+    "index": 10313,
+    "key": "error.message.nds_header_truncated",
+    "original": "NDS header is truncated",
+    "translation": "NDS header is truncated"
+  },
+  {
+    "index": 10314,
+    "key": "error.message.rom_unit_code",
+    "original": "Unsupported ROM unit code for XZP format 2",
+    "translation": "Unsupported ROM unit code for XZP format 2"
+  },
+  {
+    "index": 10315,
+    "key": "error.message.nds_header_size",
+    "original": "Invalid NDS header size",
+    "translation": "Invalid NDS header size"
+  },
+  {
+    "index": 10316,
+    "key": "error.message.dsi_header_truncated",
+    "original": "DSi header is truncated",
+    "translation": "DSi header is truncated"
+  },
+  {
+    "index": 10317,
+    "key": "error.message.nds_allocation_range",
+    "original": "NDS allocation outside ROM",
+    "translation": "NDS allocation outside ROM"
+  },
+  {
+    "index": 10318,
+    "key": "error.message.overlay_table_size",
+    "original": "Invalid NDS overlay table size",
+    "translation": "Invalid NDS overlay table size"
+  },
+  {
+    "index": 10319,
+    "key": "error.message.overlay_file_id",
+    "original": "Overlay file ID outside FAT",
+    "translation": "Overlay file ID outside FAT"
+  },
+  {
+    "index": 10320,
+    "key": "error.message.fnt_duplicate_path",
+    "original": "Duplicate FNT path",
+    "translation": "Duplicate FNT path"
+  },
+  {
+    "index": 10321,
+    "key": "error.message.fnt_add_conflict",
+    "original": "Adding files conflicts with an fnt.bin replacement",
+    "translation": "Adding files conflicts with an fnt.bin replacement"
+  },
+  {
+    "index": 10322,
+    "key": "error.message.system_file_missing",
+    "original": "Missing system file: {detail}",
+    "translation": "Missing system file: {detail}"
+  },
+  {
+    "index": 10323,
+    "key": "error.message.overlay_path",
+    "original": "Invalid overlay path: {detail}",
+    "translation": "Invalid overlay path: {detail}"
+  },
+  {
+    "index": 10324,
+    "key": "error.message.overlay_requires_table",
+    "original": "New overlay requires {detail}",
+    "translation": "New overlay requires {detail}"
+  },
+  {
+    "index": 10325,
+    "key": "error.message.overlay_duplicate_id",
+    "original": "Duplicate overlay ID: {detail}",
+    "translation": "Duplicate overlay ID: {detail}"
+  },
+  {
+    "index": 10326,
+    "key": "error.message.overlay_missing_payload",
+    "original": "Overlay table entry has no payload: {detail}",
+    "translation": "Overlay table entry has no payload: {detail}"
+  },
+  {
+    "index": 10327,
+    "key": "error.message.overlay_removal",
+    "original": "Removing overlays is unsupported",
+    "translation": "Removing overlays is unsupported"
+  },
+  {
+    "index": 10328,
+    "key": "error.message.fnt_replacement_ids",
+    "original": "Replacement FNT must preserve existing file IDs",
+    "translation": "Replacement FNT must preserve existing file IDs"
+  },
+  {
+    "index": 10329,
+    "key": "error.message.header_replacement_truncated",
+    "original": "Replacement header is truncated",
+    "translation": "Replacement header is truncated"
+  },
+  {
+    "index": 10330,
+    "key": "error.message.header_replacement_size",
+    "original": "Invalid replacement header size",
+    "translation": "Invalid replacement header size"
+  },
+  {
+    "index": 10331,
+    "key": "error.message.header_replacement_dsi",
+    "original": "Replacement header changes or clears the DSi cartridge identity or programs",
+    "translation": "Replacement header changes or clears the DSi cartridge identity or programs"
+  },
+  {
+    "index": 10332,
+    "key": "error.message.overlay_payload_count",
+    "original": "Overlay table does not match its payloads",
+    "translation": "Overlay table does not match its payloads"
+  },
+  {
+    "index": 10333,
+    "key": "error.message.overlay_replacement_file_id",
+    "original": "Replacement overlay table is missing a file ID",
+    "translation": "Replacement overlay table is missing a file ID"
+  },
+  {
+    "index": 10334,
+    "key": "error.message.file_table_index",
+    "original": "File index outside directory table",
+    "translation": "File index outside directory table"
+  },
+  {
+    "index": 10335,
+    "key": "error.message.fnt_utf8",
+    "original": "FNT name is not UTF-8",
+    "translation": "FNT name is not UTF-8"
+  },
+  {
+    "index": 10336,
+    "key": "error.message.fnt_converter",
+    "original": "Cannot initialize FNT name conversion",
+    "translation": "Cannot initialize FNT name conversion"
+  },
+  {
+    "index": 10337,
+    "key": "error.message.fnt_converter_close",
+    "original": "Cannot close FNT name converter",
+    "translation": "Cannot close FNT name converter"
+  },
+  {
+    "index": 10338,
+    "key": "error.message.fnt_shift_jis",
+    "original": "FNT name cannot be represented in Shift_JIS: {detail}",
+    "translation": "FNT name cannot be represented in Shift_JIS: {detail}"
+  },
+  {
+    "index": 10339,
+    "key": "error.message.fnt_name_length",
+    "original": "FNT name must contain 1 to 127 encoded bytes",
+    "translation": "FNT name must contain 1 to 127 encoded bytes"
+  },
+  {
+    "index": 10340,
+    "key": "error.message.nds_directory_tree",
+    "original": "Invalid NDS directory tree or cycle",
+    "translation": "Invalid NDS directory tree or cycle"
+  },
+  {
+    "index": 10341,
+    "key": "error.message.nds_directory_depth",
+    "original": "NDS directory nesting exceeds limit",
+    "translation": "NDS directory nesting exceeds limit"
+  },
+  {
+    "index": 10342,
+    "key": "error.message.fnt_parent",
+    "original": "Missing FNT parent directory",
+    "translation": "Missing FNT parent directory"
+  },
+  {
+    "index": 10343,
+    "key": "error.message.fnt_component",
+    "original": "Invalid FNT path component",
+    "translation": "Invalid FNT path component"
+  },
+  {
+    "index": 10344,
+    "key": "error.message.nds_file_id",
+    "original": "NDS file ID outside FAT",
+    "translation": "NDS file ID outside FAT"
+  },
+  {
+    "index": 10345,
+    "key": "error.message.nds_duplicate_file_id",
+    "original": "Duplicate NDS file ID",
+    "translation": "Duplicate NDS file ID"
+  },
+  {
+    "index": 10346,
+    "key": "error.message.nds_file_range",
+    "original": "NDS file outside ROM: {detail}",
+    "translation": "NDS file outside ROM: {detail}"
+  },
+  {
+    "index": 10347,
+    "key": "error.message.nds_directory_seek",
+    "original": "NDS directory seek outside ROM",
+    "translation": "NDS directory seek outside ROM"
+  },
+  {
+    "index": 10348,
+    "key": "error.message.nds_directory_open",
+    "original": "Cannot open NDS directory reader",
+    "translation": "Cannot open NDS directory reader"
+  },
+  {
+    "index": 10349,
+    "key": "error.message.nds_directory_read",
+    "original": "Cannot read NDS directory",
+    "translation": "Cannot read NDS directory"
+  },
+  {
+    "index": 10350,
+    "key": "error.message.nds_directory_close",
+    "original": "Cannot close NDS directory reader",
+    "translation": "Cannot close NDS directory reader"
+  },
+  {
+    "index": 10351,
+    "key": "error.message.nds_table_range",
+    "original": "NDS table read outside FNT or FAT",
+    "translation": "NDS table read outside FNT or FAT"
+  },
+  {
+    "index": 10352,
+    "key": "error.message.nds_table_truncated",
+    "original": "NDS table is truncated",
+    "translation": "NDS table is truncated"
+  },
+  {
+    "index": 10353,
+    "key": "error.message.fnt_directory_count",
+    "original": "Invalid FNT directory count",
+    "translation": "Invalid FNT directory count"
+  },
+  {
+    "index": 10354,
+    "key": "error.message.fnt_directory_id",
+    "original": "FNT directory ID outside table",
+    "translation": "FNT directory ID outside table"
+  },
+  {
+    "index": 10355,
+    "key": "error.message.fnt_directory_names",
+    "original": "FNT directory names overlap or exceed table",
+    "translation": "FNT directory names overlap or exceed table"
+  },
+  {
+    "index": 10356,
+    "key": "error.message.fnt_directory_name_empty",
+    "original": "Empty FNT directory name",
+    "translation": "Empty FNT directory name"
+  },
+  {
+    "index": 10357,
+    "key": "error.message.nds_directory_path_length",
+    "original": "NDS directory path exceeds parser limit",
+    "translation": "NDS directory path exceeds parser limit"
+  },
+  {
+    "index": 10358,
+    "key": "error.message.nds_name_nul",
+    "original": "NDS name contains NUL",
+    "translation": "NDS name contains NUL"
+  },
+  {
+    "index": 10359,
+    "key": "error.message.nds_fat_size",
+    "original": "Invalid NDS FAT size",
+    "translation": "Invalid NDS FAT size"
+  },
+  {
+    "index": 10360,
+    "key": "error.message.rom_duplicate_path",
+    "original": "Duplicate ROM path: {detail}",
+    "translation": "Duplicate ROM path: {detail}"
+  },
+  {
+    "index": 10361,
+    "key": "error.message.overlay_new_entry",
+    "original": "New overlay is missing its table entry: {detail}",
+    "translation": "New overlay is missing its table entry: {detail}"
+  },
+  {
+    "index": 10362,
+    "key": "error.message.fnt_write",
+    "original": "Cannot write NDS file name table",
+    "translation": "Cannot write NDS file name table"
+  },
+  {
+    "index": 10401,
+    "key": "error.message.blz_output_order",
+    "original": "Nonsequential BLZ output",
+    "translation": "Nonsequential BLZ output"
+  },
+  {
+    "index": 10402,
+    "key": "error.message.arm9_truncated",
+    "original": "ARM9 data is truncated",
+    "translation": "ARM9 data is truncated"
+  },
+  {
+    "index": 10403,
+    "key": "error.message.blz_footer",
+    "original": "BLZ footer is truncated",
+    "translation": "BLZ footer is truncated"
+  },
+  {
+    "index": 10404,
+    "key": "error.message.blz_size",
+    "original": "BLZ output exceeds size limit",
+    "translation": "BLZ output exceeds size limit"
+  },
+  {
+    "index": 10405,
+    "key": "error.message.blz_decompress",
+    "original": "Cannot decompress ARM9 BLZ data",
+    "translation": "Cannot decompress ARM9 BLZ data"
+  },
+  {
+    "index": 10406,
+    "key": "error.message.arm9_end_pointer",
+    "original": "Invalid ARM9 end pointer",
+    "translation": "Invalid ARM9 end pointer"
+  },
+  {
+    "index": 10407,
+    "key": "error.message.blz_compress",
+    "original": "Cannot compress ARM9 BLZ data",
+    "translation": "Cannot compress ARM9 BLZ data"
+  },
+  {
+    "index": 10408,
+    "key": "error.message.arm9_trailing_size",
+    "original": "Invalid ARM9 trailing size",
+    "translation": "Invalid ARM9 trailing size"
+  },
+  {
+    "index": 10501,
+    "key": "error.message.settings_format",
+    "original": "Invalid settings.json",
+    "translation": "Invalid settings.json"
+  },
+  {
+    "index": 10502,
+    "key": "error.message.settings_patch_selection",
+    "original": "Invalid game patch selection",
+    "translation": "Invalid game patch selection"
+  },
+  {
+    "index": 10503,
+    "key": "error.message.settings_patch_filename",
+    "original": "Invalid selected patch filename",
+    "translation": "Invalid selected patch filename"
+  },
+  {
+    "index": 10504,
+    "key": "error.message.settings_ap",
+    "original": "Invalid game anti-piracy setting",
+    "translation": "Invalid game anti-piracy setting"
+  },
+  {
+    "index": 10505,
+    "key": "error.message.settings_md5",
+    "original": "Invalid game ROM MD5 setting",
+    "translation": "Invalid game ROM MD5 setting"
+  },
+  {
+    "index": 10506,
+    "key": "error.message.settings_file_limit",
+    "original": "Invalid game file limit setting",
+    "translation": "Invalid game file limit setting"
+  },
+  {
+    "index": 10507,
+    "key": "error.message.settings_display",
+    "original": "Invalid game display update setting",
+    "translation": "Invalid game display update setting"
+  },
+  {
+    "index": 10508,
+    "key": "error.message.settings_cheat_selection",
+    "original": "Invalid game cheat selection",
+    "translation": "Invalid game cheat selection"
+  },
+  {
+    "index": 10509,
+    "key": "error.message.settings_cheat_identity",
+    "original": "Invalid cheat game identity",
+    "translation": "Invalid cheat game identity"
+  },
+  {
+    "index": 10510,
+    "key": "error.message.settings_cheat_list",
+    "original": "Invalid enabled cheat list",
+    "translation": "Invalid enabled cheat list"
+  },
+  {
+    "index": 10511,
+    "key": "error.message.settings_cheat",
+    "original": "Invalid selected cheat",
+    "translation": "Invalid selected cheat"
+  },
+  {
+    "index": 10512,
+    "key": "error.message.settings_allocate",
+    "original": "Cannot allocate settings",
+    "translation": "Cannot allocate settings"
+  },
+  {
+    "index": 10513,
+    "key": "error.message.settings_serialize",
+    "original": "Cannot serialize settings",
+    "translation": "Cannot serialize settings"
+  },
+  {
+    "index": 10514,
+    "key": "error.message.settings_replace",
+    "original": "Cannot replace settings.json",
+    "translation": "Cannot replace settings.json"
+  },
+  {
+    "index": 10515,
+    "key": "error.message.settings_publish",
+    "original": "Cannot publish settings.json",
+    "translation": "Cannot publish settings.json"
+  },
+  {
+    "index": 10516,
+    "key": "error.message.settings_language",
+    "original": "Unsupported interface language in settings.json",
+    "translation": "Unsupported interface language in settings.json"
+  },
+  {
+    "index": 10517,
+    "key": "error.message.rom_directory_open",
+    "original": "Cannot open ROM directory",
+    "translation": "Cannot open ROM directory"
+  },
+  {
+    "index": 10518,
+    "key": "error.message.rom_file_inspect",
+    "original": "Cannot inspect ROM file: {detail}",
+    "translation": "Cannot inspect ROM file: {detail}"
+  },
+  {
+    "index": 10519,
+    "key": "error.message.rom_directory_close",
+    "original": "Cannot close ROM directory",
+    "translation": "Cannot close ROM directory"
+  },
+  {
+    "index": 10520,
+    "key": "error.message.cheat_list_read",
+    "original": "Cannot read the game's cheat list",
+    "translation": "Cannot read the game's cheat list"
+  },
+  {
+    "index": 10521,
+    "key": "error.message.cheat_clear",
+    "original": "Cannot clear previous cheat codes",
+    "translation": "Cannot clear previous cheat codes"
+  },
+  {
+    "index": 10601,
+    "key": "error.message.hmac_initialize",
+    "original": "Cannot initialize TWL HMAC",
+    "translation": "Cannot initialize TWL HMAC"
+  },
+  {
+    "index": 10602,
+    "key": "error.message.hmac_reset",
+    "original": "Cannot reset TWL HMAC",
+    "translation": "Cannot reset TWL HMAC"
+  },
+  {
+    "index": 10603,
+    "key": "error.message.hmac_update",
+    "original": "Cannot update TWL HMAC",
+    "translation": "Cannot update TWL HMAC"
+  },
+  {
+    "index": 10604,
+    "key": "error.message.hmac_finish",
+    "original": "Cannot finish TWL HMAC",
+    "translation": "Cannot finish TWL HMAC"
+  },
+  {
+    "index": 10605,
+    "key": "error.message.modcrypt_range",
+    "original": "Modcrypt range outside DSi program",
+    "translation": "Modcrypt range outside DSi program"
+  },
+  {
+    "index": 10606,
+    "key": "error.message.modcrypt_initialize",
+    "original": "Cannot initialize modcrypt",
+    "translation": "Cannot initialize modcrypt"
+  },
+  {
+    "index": 10607,
+    "key": "error.message.modcrypt_apply",
+    "original": "Cannot apply modcrypt",
+    "translation": "Cannot apply modcrypt"
+  },
+  {
+    "index": 10608,
+    "key": "error.message.twl_section_range",
+    "original": "TWL section outside ROM",
+    "translation": "TWL section outside ROM"
+  },
+  {
+    "index": 10609,
+    "key": "error.message.twl_digest_geometry",
+    "original": "Invalid TWL digest geometry",
+    "translation": "Invalid TWL digest geometry"
+  },
+  {
+    "index": 10610,
+    "key": "error.message.twl_digest_size",
+    "original": "Invalid TWL digest region size",
+    "translation": "Invalid TWL digest region size"
+  },
+  {
+    "index": 10611,
+    "key": "error.message.twl_digest_table",
+    "original": "TWL digest tables are too small",
+    "translation": "TWL digest tables are too small"
+  },
+  {
+    "index": 10612,
+    "key": "error.message.dsi_sections_overlap",
+    "original": "DSi sections overlap",
+    "translation": "DSi sections overlap"
+  },
+  {
+    "index": 10613,
+    "key": "error.message.dsi_section_order",
+    "original": "DSi section precedes NTR output",
+    "translation": "DSi section precedes NTR output"
+  },
+  {
+    "index": 10614,
+    "key": "error.message.dsi_digest_read_range",
+    "original": "Read outside DSi digest input",
+    "translation": "Read outside DSi digest input"
+  },
+  {
+    "index": 10615,
+    "key": "error.message.dsi_output_size",
+    "original": "DSi output exceeds size limit",
+    "translation": "DSi output exceeds size limit"
+  },
+  {
+    "index": 10616,
+    "key": "error.message.dsi_padding_range",
+    "original": "DSi padding outside ROM",
+    "translation": "DSi padding outside ROM"
+  },
+  {
+    "index": 10617,
+    "key": "error.message.dsi_replacement_range",
+    "original": "DSi replacement outside ROM",
+    "translation": "DSi replacement outside ROM"
+  },
+  {
+    "index": 10618,
+    "key": "error.message.dsi_enhanced_required",
+    "original": "Complete DSi processing requires a DSi-enhanced cartridge",
+    "translation": "Complete DSi processing requires a DSi-enhanced cartridge"
+  },
+  {
+    "index": 10619,
+    "key": "error.message.dsi_load_address",
+    "original": "Missing DSi program load address",
+    "translation": "Missing DSi program load address"
+  },
+  {
+    "index": 10620,
+    "key": "error.message.dsi_digest_geometry",
+    "original": "Invalid DSi digest geometry",
+    "translation": "Invalid DSi digest geometry"
+  },
+  {
+    "index": 10621,
+    "key": "error.message.dsi_digest_regions",
+    "original": "Incomplete DSi digest regions",
+    "translation": "Incomplete DSi digest regions"
+  },
+  {
+    "index": 10622,
+    "key": "error.message.dsi_digest_tables",
+    "original": "Incomplete or invalid DSi digest tables",
+    "translation": "Incomplete or invalid DSi digest tables"
+  },
+  {
+    "index": 10623,
+    "key": "error.message.dsi_digest_range",
+    "original": "DSi digest region outside ROM",
+    "translation": "DSi digest region outside ROM"
+  },
+  {
+    "index": 10624,
+    "key": "error.message.dsi_digest_overlap",
+    "original": "DSi digest regions overlap",
+    "translation": "DSi digest regions overlap"
+  },
+  {
+    "index": 10625,
+    "key": "error.message.dsi_rom_offset",
+    "original": "Missing DSi program ROM offset",
+    "translation": "Missing DSi program ROM offset"
+  },
+  {
+    "index": 10626,
+    "key": "error.message.dsi_program_range",
+    "original": "DSi program outside ROM",
+    "translation": "DSi program outside ROM"
+  },
+  {
+    "index": 10627,
+    "key": "error.message.dsi_program_overlap",
+    "original": "DSi program regions overlap",
+    "translation": "DSi program regions overlap"
+  },
+  {
+    "index": 10628,
+    "key": "error.message.modcrypt_region",
+    "original": "Invalid Modcrypt region",
+    "translation": "Invalid Modcrypt region"
+  },
+  {
+    "index": 10629,
+    "key": "error.message.modcrypt_program_conflict",
+    "original": "Modcrypt region conflicts with program ranges",
+    "translation": "Modcrypt region conflicts with program ranges"
+  },
+  {
+    "index": 10630,
+    "key": "error.message.modcrypt_program_unsupported",
+    "original": "Modcrypt region targets an unsupported program range",
+    "translation": "Modcrypt region targets an unsupported program range"
+  },
+  {
+    "index": 10631,
+    "key": "error.message.modcrypt_ambiguous",
+    "original": "Cannot determine Modcrypt state uniquely",
+    "translation": "Cannot determine Modcrypt state uniquely"
+  },
+  {
+    "index": 10632,
+    "key": "error.message.modcrypt_state",
+    "original": "Cannot determine Modcrypt state",
+    "translation": "Cannot determine Modcrypt state"
+  },
+  {
+    "index": 10633,
+    "key": "error.message.signed_overlay_count",
+    "original": "Changing signed overlay count requires an ARM9 replacement",
+    "translation": "Changing signed overlay count requires an ARM9 replacement"
+  },
+  {
+    "index": 10634,
+    "key": "error.message.overlay_hmac_location",
+    "original": "ARM9 overlay HMAC table cannot be uniquely located",
+    "translation": "ARM9 overlay HMAC table cannot be uniquely located"
+  },
+  {
+    "index": 10635,
+    "key": "error.message.arm9_decompressed_missing",
+    "original": "Missing decompressed ARM9 data",
+    "translation": "Missing decompressed ARM9 data"
+  },
+  {
+    "index": 10636,
+    "key": "error.message.dsi_declared_size",
+    "original": "DSi declared size exceeds ROM",
+    "translation": "DSi declared size exceeds ROM"
+  },
+  {
+    "index": 10637,
+    "key": "error.message.twl_input_overlap",
+    "original": "TWL input regions overlap",
+    "translation": "TWL input regions overlap"
+  },
+  {
+    "index": 10638,
+    "key": "error.message.twl_unrecognized_bytes",
+    "original": "TWL contains unrecognized bytes whose relocation is unsupported",
+    "translation": "TWL contains unrecognized bytes whose relocation is unsupported"
+  },
+  {
+    "index": 10639,
+    "key": "error.message.twl_unrecognized_tail",
+    "original": "TWL contains unrecognized trailing data whose relocation is unsupported",
+    "translation": "TWL contains unrecognized trailing data whose relocation is unsupported"
+  },
+  {
+    "index": 10640,
+    "key": "error.message.dsi_capacity",
+    "original": "Invalid DSi cartridge capacity",
+    "translation": "Invalid DSi cartridge capacity"
+  },
+  {
+    "index": 10641,
+    "key": "error.message.dsi_output_overlap",
+    "original": "DSi output sections overlap",
+    "translation": "DSi output sections overlap"
+  },
+  {
+    "index": 10642,
+    "key": "error.message.dsi_digest_program_overlap",
+    "original": "DSi digest programs overlap",
+    "translation": "DSi digest programs overlap"
+  },
+  {
+    "index": 10643,
+    "key": "error.message.dsi_block_digest_size",
+    "original": "DSi block digest size mismatch",
+    "translation": "DSi block digest size mismatch"
+  },
+  {
+    "index": 10644,
+    "key": "error.message.modcrypt_replacement_range",
+    "original": "Modcrypt region exceeds program after replacement",
+    "translation": "Modcrypt region exceeds program after replacement"
+  },
+  {
+    "index": 10645,
+    "key": "error.message.dsi_cartridge_region",
+    "original": "Invalid DSi cartridge region",
+    "translation": "Invalid DSi cartridge region"
+  },
+  {
+    "index": 10701,
+    "key": "error.message.report_open",
+    "original": "Cannot open environment report",
+    "translation": "Cannot open environment report"
+  },
+  {
+    "index": 10702,
+    "key": "error.message.report_close",
+    "original": "Cannot close environment report",
+    "translation": "Cannot close environment report"
+  },
+  {
+    "index": 10703,
+    "key": "error.message.report_write",
+    "original": "Cannot write environment report",
+    "translation": "Cannot write environment report"
+  },
+  {
+    "index": 10704,
+    "key": "error.message.report_flush",
+    "original": "Cannot flush environment report",
+    "translation": "Cannot flush environment report"
+  },
+  {
+    "index": 10705,
+    "key": "error.message.report_sync",
+    "original": "Cannot sync environment report",
+    "translation": "Cannot sync environment report"
+  },
+  {
+    "index": 10706,
+    "key": "error.message.sd_interface",
+    "original": "Cannot locate SD filesystem interface",
+    "translation": "Cannot locate SD filesystem interface"
+  },
+  {
+    "index": 10707,
+    "key": "error.message.sd_capacity",
+    "original": "Cannot query SD filesystem capacity",
+    "translation": "Cannot query SD filesystem capacity"
+  },
+  {
+    "index": 10708,
+    "key": "error.message.report_position",
+    "original": "Cannot locate environment report data",
+    "translation": "Cannot locate environment report data"
+  },
+  {
+    "index": 10709,
+    "key": "error.message.report_seek",
+    "original": "Cannot seek environment report sample",
+    "translation": "Cannot seek environment report sample"
+  },
+  {
+    "index": 10710,
+    "key": "error.message.report_read",
+    "original": "Cannot read environment report sample",
+    "translation": "Cannot read environment report sample"
+  },
+  {
+    "index": 10711,
+    "key": "error.message.report_restore",
+    "original": "Cannot restore environment report position",
+    "translation": "Cannot restore environment report position"
+  },
+  {
+    "index": 10712,
+    "key": "error.message.probe_directory_remove",
+    "original": "Environment probe cannot remove directory {detail}",
+    "translation": "Environment probe cannot remove directory {detail}"
+  },
+  {
+    "index": 10713,
+    "key": "error.message.probe_directory_create",
+    "original": "Environment probe cannot create directory {detail}",
+    "translation": "Environment probe cannot create directory {detail}"
+  },
+  {
+    "index": 10714,
+    "key": "error.message.probe_file_create",
+    "original": "Environment probe cannot create sample file",
+    "translation": "Environment probe cannot create sample file"
+  },
+  {
+    "index": 10715,
+    "key": "error.message.probe_file_write",
+    "original": "Environment probe cannot write sample file",
+    "translation": "Environment probe cannot write sample file"
+  },
+  {
+    "index": 10716,
+    "key": "error.message.probe_file_flush",
+    "original": "Environment probe cannot flush sample file",
+    "translation": "Environment probe cannot flush sample file"
+  },
+  {
+    "index": 10717,
+    "key": "error.message.probe_file_sync",
+    "original": "Environment probe cannot sync sample file",
+    "translation": "Environment probe cannot sync sample file"
+  },
+  {
+    "index": 10718,
+    "key": "error.message.probe_file_close",
+    "original": "Environment probe cannot close sample file",
+    "translation": "Environment probe cannot close sample file"
+  },
+  {
+    "index": 10719,
+    "key": "error.message.probe_file_size",
+    "original": "Environment probe sample size mismatch",
+    "translation": "Environment probe sample size mismatch"
+  },
+  {
+    "index": 10720,
+    "key": "error.message.probe_file_reopen",
+    "original": "Environment probe cannot reopen sample file",
+    "translation": "Environment probe cannot reopen sample file"
+  },
+  {
+    "index": 10721,
+    "key": "error.message.probe_file_seek",
+    "original": "Environment probe cannot seek sample file",
+    "translation": "Environment probe cannot seek sample file"
+  },
+  {
+    "index": 10722,
+    "key": "error.message.probe_file_position",
+    "original": "Environment probe file position mismatch",
+    "translation": "Environment probe file position mismatch"
+  },
+  {
+    "index": 10723,
+    "key": "error.message.probe_file_rewind",
+    "original": "Environment probe cannot rewind sample file",
+    "translation": "Environment probe cannot rewind sample file"
+  },
+  {
+    "index": 10724,
+    "key": "error.message.probe_file_data",
+    "original": "Environment probe sample bytes differ",
+    "translation": "Environment probe sample bytes differ"
+  },
+  {
+    "index": 10725,
+    "key": "error.message.probe_reader_close",
+    "original": "Environment probe cannot close sample reader",
+    "translation": "Environment probe cannot close sample reader"
+  },
+  {
+    "index": 10726,
+    "key": "error.message.probe_callback_open",
+    "original": "Environment probe cannot open callback reader",
+    "translation": "Environment probe cannot open callback reader"
+  },
+  {
+    "index": 10727,
+    "key": "error.message.probe_callback_seek",
+    "original": "Environment probe callback seek mismatch",
+    "translation": "Environment probe callback seek mismatch"
+  },
+  {
+    "index": 10728,
+    "key": "error.message.probe_callback_data",
+    "original": "Environment probe callback bytes differ",
+    "translation": "Environment probe callback bytes differ"
+  },
+  {
+    "index": 10729,
+    "key": "error.message.probe_callback_close",
+    "original": "Environment probe cannot close callback reader",
+    "translation": "Environment probe cannot close callback reader"
+  },
+  {
+    "index": 10730,
+    "key": "error.message.probe_file_rename",
+    "original": "Environment probe cannot rename sample file",
+    "translation": "Environment probe cannot rename sample file"
+  },
+  {
+    "index": 10731,
+    "key": "error.message.probe_directory_open",
+    "original": "Environment probe cannot open sample directory",
+    "translation": "Environment probe cannot open sample directory"
+  },
+  {
+    "index": 10732,
+    "key": "error.message.probe_directory_read",
+    "original": "Environment probe cannot read sample directory",
+    "translation": "Environment probe cannot read sample directory"
+  },
+  {
+    "index": 10733,
+    "key": "error.message.probe_directory_entry",
+    "original": "Environment probe directory entry is missing",
+    "translation": "Environment probe directory entry is missing"
+  },
+  {
+    "index": 10734,
+    "key": "error.message.probe_directory_close",
+    "original": "Environment probe cannot close sample directory",
+    "translation": "Environment probe cannot close sample directory"
+  },
+  {
+    "index": 10735,
+    "key": "error.message.probe_file_delete",
+    "original": "Environment probe cannot delete sample file",
+    "translation": "Environment probe cannot delete sample file"
+  },
+  {
+    "index": 10736,
+    "key": "error.message.probe_directory_rename",
+    "original": "Environment probe cannot rename sample directory",
+    "translation": "Environment probe cannot rename sample directory"
+  },
+  {
+    "index": 10737,
+    "key": "error.message.log_write",
+    "original": "Cannot write preparation log",
+    "translation": "Cannot write preparation log"
+  },
+  {
+    "index": 10738,
+    "key": "error.message.log_flush",
+    "original": "Cannot flush preparation log",
+    "translation": "Cannot flush preparation log"
+  },
+  {
+    "index": 10739,
+    "key": "error.message.log_open",
+    "original": "Cannot open preparation log",
+    "translation": "Cannot open preparation log"
+  },
+  {
+    "index": 10740,
+    "key": "error.message.log_sync",
+    "original": "Cannot sync preparation log",
+    "translation": "Cannot sync preparation log"
+  },
+  {
+    "index": 10741,
+    "key": "error.message.log_close",
+    "original": "Cannot close preparation log",
+    "translation": "Cannot close preparation log"
+  },
+  {
+    "index": 10742,
+    "key": "error.message.log_error_sync",
+    "original": "Cannot sync preparation error log",
+    "translation": "Cannot sync preparation error log"
+  },
+  {
+    "index": 10801,
+    "key": "error.message.app_sd_location",
+    "original": "Start this app from the console SD card.",
+    "translation": "Start this app from the console SD card."
+  },
+  {
+    "index": 10802,
+    "key": "error.message.app_path_unknown",
+    "original": "Cannot determine the app path.",
+    "translation": "Cannot determine the app path."
+  },
+  {
+    "index": 10803,
+    "key": "error.message.app_directory_read",
+    "original": "Cannot read app directory: {detail}",
+    "translation": "Cannot read app directory: {detail}"
+  },
+  {
+    "index": 10804,
+    "key": "error.message.app_path_inspect",
+    "original": "Cannot inspect app path: {detail}",
+    "translation": "Cannot inspect app path: {detail}"
+  },
+  {
+    "index": 10805,
+    "key": "error.message.app_directory_close",
+    "original": "Cannot close app directory: {detail}",
+    "translation": "Cannot close app directory: {detail}"
+  },
+  {
+    "index": 10806,
+    "key": "error.message.app_not_found",
+    "original": "Cannot find the running app on the storage card.",
+    "translation": "Cannot find the running app on the storage card."
+  },
+  {
+    "index": 10807,
+    "key": "error.message.unlaunch_path_length",
+    "original": "App path is too long for Unlaunch.",
+    "translation": "App path is too long for Unlaunch."
+  },
+  {
+    "index": 10808,
+    "key": "error.message.slot2_mode",
+    "original": "Launch this build in DS mode from a Slot-2 flashcard.",
+    "translation": "Launch this build in DS mode from a Slot-2 flashcard."
+  },
+  {
+    "index": 10809,
+    "key": "error.message.slot2_storage",
+    "original": "Unable to access Slot-2 storage.",
+    "translation": "Unable to access Slot-2 storage."
+  },
+  {
+    "index": 10810,
+    "key": "error.message.app_resources",
+    "original": "Cannot open app resources.",
+    "translation": "Cannot open app resources."
+  },
+  {
+    "index": 10811,
+    "key": "error.message.dsi_mode_required",
+    "original": "Launch in DSi mode on a DSi or 3DS.",
+    "translation": "Launch in DSi mode on a DSi or 3DS."
+  },
+  {
+    "index": 10812,
+    "key": "error.message.sd_access",
+    "original": "Unable to access the SD card.",
+    "translation": "Unable to access the SD card."
+  },
+  {
+    "index": 10813,
+    "key": "error.message.startup_screen",
+    "original": "Invalid embedded startup screen",
+    "translation": "Invalid embedded startup screen"
+  },
+  {
+    "index": 10814,
+    "key": "error.message.language_file",
+    "original": "Invalid language file: {detail}",
+    "translation": "Invalid language file: {detail}"
+  },
+  {
+    "index": 10815,
+    "key": "error.message.language_field",
+    "original": "Missing language field: {detail}",
+    "translation": "Missing language field: {detail}"
+  },
+  {
+    "index": 10816,
+    "key": "error.message.language_empty",
+    "original": "No embedded interface languages",
+    "translation": "No embedded interface languages"
+  },
+  {
+    "index": 10817,
+    "key": "error.message.translation_missing",
+    "original": "Missing translation: {detail}",
+    "translation": "Missing translation: {detail}"
+  },
+  {
+    "index": 10818,
+    "key": "error.message.language_missing",
+    "original": "Missing interface language: {detail}",
+    "translation": "Missing interface language: {detail}"
+  },
+  {
+    "index": 10819,
+    "key": "error.message.trace_create",
+    "original": "Unable to create NP3DTRACE.BIN.",
+    "translation": "Unable to create NP3DTRACE.BIN."
+  },
+  {
+    "index": 10820,
+    "key": "error.message.trace_allocate",
+    "original": "Unable to allocate NP3DTRACE.BIN.",
+    "translation": "Unable to allocate NP3DTRACE.BIN."
+  },
+  {
+    "index": 10821,
+    "key": "error.message.trace_close",
+    "original": "Unable to close NP3DTRACE.BIN.",
+    "translation": "Unable to close NP3DTRACE.BIN."
+  },
+  {
+    "index": 10822,
+    "key": "error.message.trace_locate",
+    "original": "Unable to locate NP3DTRACE.BIN.",
+    "translation": "Unable to locate NP3DTRACE.BIN."
+  },
+  {
+    "index": 10823,
+    "key": "error.message.diagnostic_card",
+    "original": "This diagnostic build requires IPGJ-3C60.",
+    "translation": "This diagnostic build requires IPGJ-3C60."
+  },
+  {
+    "index": 10901,
+    "key": "error.message.vcdiff_decode",
+    "original": "Cannot decode VCDIFF: {detail}",
+    "translation": "Cannot decode VCDIFF: {detail}"
+  },
+  {
+    "index": 10902,
+    "key": "error.message.vcdiff_instruction_size",
+    "original": "VCDIFF instruction exceeds ROM size limit",
+    "translation": "VCDIFF instruction exceeds ROM size limit"
+  },
+  {
+    "index": 10903,
+    "key": "error.message.vcdiff_source_offset",
+    "original": "VCDIFF source offset exceeds ROM size limit",
+    "translation": "VCDIFF source offset exceeds ROM size limit"
+  },
+  {
+    "index": 10904,
+    "key": "error.message.vcdiff_source_window",
+    "original": "VCDIFF source window exceeds source file",
+    "translation": "VCDIFF source window exceeds source file"
+  },
+  {
+    "index": 10905,
+    "key": "error.message.vcdiff_target_copy",
+    "original": "VCDIFF target copy references unwritten data",
+    "translation": "VCDIFF target copy references unwritten data"
+  },
+  {
+    "index": 10906,
+    "key": "error.message.xdelta_initialize",
+    "original": "Cannot initialize xdelta3",
+    "translation": "Cannot initialize xdelta3"
+  },
+  {
+    "index": 10907,
+    "key": "error.message.vcdiff_source_configure",
+    "original": "Cannot configure VCDIFF source",
+    "translation": "Cannot configure VCDIFF source"
+  },
+  {
+    "index": 10908,
+    "key": "error.message.vcdiff_incomplete",
+    "original": "Incomplete VCDIFF stream",
+    "translation": "Incomplete VCDIFF stream"
+  },
+  {
+    "index": 10909,
+    "key": "error.message.vcdiff_no_windows",
+    "original": "VCDIFF contains no target windows",
+    "translation": "VCDIFF contains no target windows"
+  },
+  {
+    "index": 10910,
+    "key": "error.message.decoder_budget",
+    "original": "Decoder memory budget exceeded",
+    "translation": "Decoder memory budget exceeded"
+  },
+  {
+    "index": 10911,
+    "key": "error.message.decoder_invalid_stream",
+    "original": "invalid stream",
+    "translation": "invalid stream"
+  },
+  {
+    "index": 10912,
+    "key": "error.message.decoder_input_required",
+    "original": "further input required",
+    "translation": "further input required"
+  },
+  {
+    "index": 10913,
+    "key": "error.message.decoder_target_unsupported",
+    "original": "VCD_TARGET not implemented",
+    "translation": "VCD_TARGET not implemented"
+  },
+  {
+    "index": 10914,
+    "key": "error.message.decoder_target_offset",
+    "original": "unsupported VCD_TARGET offset",
+    "translation": "unsupported VCD_TARGET offset"
+  },
+  {
+    "index": 10915,
+    "key": "error.message.decoder_address_size",
+    "original": "address too large",
+    "translation": "address too large"
+  },
+  {
+    "index": 10916,
+    "key": "error.message.decoder_data_size",
+    "original": "size too large",
+    "translation": "size too large"
+  },
+  {
+    "index": 10917,
+    "key": "error.message.decoder_instruction_underflow",
+    "original": "instruction underflow",
+    "translation": "instruction underflow"
+  },
+  {
+    "index": 10918,
+    "key": "error.message.decoder_overflow",
+    "original": "overflow while decoding",
+    "translation": "overflow while decoding"
+  },
+  {
+    "index": 10919,
+    "key": "error.message.decoder_data_underflow",
+    "original": "data underflow",
+    "translation": "data underflow"
+  },
+  {
+    "index": 10920,
+    "key": "error.message.decoder_source_seek",
+    "original": "non-seekable source in decode",
+    "translation": "non-seekable source in decode"
+  },
+  {
+    "index": 10921,
+    "key": "error.message.decoder_source_short",
+    "original": "source file too short",
+    "translation": "source file too short"
+  },
+  {
+    "index": 10922,
+    "key": "error.message.decoder_section_size",
+    "original": "decoder section size overflow",
+    "translation": "decoder section size overflow"
+  },
+  {
+    "index": 10923,
+    "key": "error.message.decoder_internal",
+    "original": "internal error",
+    "translation": "internal error"
+  },
+  {
+    "index": 10924,
+    "key": "error.message.decoder_window_length",
+    "original": "wrong window length",
+    "translation": "wrong window length"
+  },
+  {
+    "index": 10925,
+    "key": "error.message.decoder_extra_data",
+    "original": "extra data section",
+    "translation": "extra data section"
+  },
+  {
+    "index": 10926,
+    "key": "error.message.decoder_extra_address",
+    "original": "extra address section",
+    "translation": "extra address section"
+  },
+  {
+    "index": 10927,
+    "key": "error.message.decoder_target_checksum",
+    "original": "target window checksum mismatch: the supplied source likely does not match the one used to create this patch",
+    "translation": "target window checksum mismatch: the supplied source likely does not match the one used to create this patch"
+  },
+  {
+    "index": 10928,
+    "key": "error.message.decoder_mode_transition",
+    "original": "encoder/decoder transition",
+    "translation": "encoder/decoder transition"
+  },
+  {
+    "index": 10929,
+    "key": "error.message.decoder_not_vcdiff",
+    "original": "not a VCDIFF input",
+    "translation": "not a VCDIFF input"
+  },
+  {
+    "index": 10930,
+    "key": "error.message.decoder_version",
+    "original": "VCDIFF input version > 0 is not supported",
+    "translation": "VCDIFF input version > 0 is not supported"
+  },
+  {
+    "index": 10931,
+    "key": "error.message.decoder_header_flags",
+    "original": "unrecognized header indicator bits set",
+    "translation": "unrecognized header indicator bits set"
+  },
+  {
+    "index": 10932,
+    "key": "error.message.decoder_secondary_id",
+    "original": "unknown secondary compressor ID",
+    "translation": "unknown secondary compressor ID"
+  },
+  {
+    "index": 10933,
+    "key": "error.message.decoder_code_table_size",
+    "original": "invalid code table size",
+    "translation": "invalid code table size"
+  },
+  {
+    "index": 10934,
+    "key": "error.message.decoder_code_table_unsupported",
+    "original": "VCD_CODETABLE support was removed",
+    "translation": "VCD_CODETABLE support was removed"
+  },
+  {
+    "index": 10935,
+    "key": "error.message.decoder_app_header_size",
+    "original": "exceptional appheader size",
+    "translation": "exceptional appheader size"
+  },
+  {
+    "index": 10936,
+    "key": "error.message.decoder_file_offset",
+    "original": "decoder file offset overflow",
+    "translation": "decoder file offset overflow"
+  },
+  {
+    "index": 10937,
+    "key": "error.message.decoder_window_flags",
+    "original": "unrecognized window indicator bits set",
+    "translation": "unrecognized window indicator bits set"
+  },
+  {
+    "index": 10938,
+    "key": "error.message.decoder_copy_window_offset",
+    "original": "decoder copy window overflows a file offset",
+    "translation": "decoder copy window overflows a file offset"
+  },
+  {
+    "index": 10939,
+    "key": "error.message.decoder_target_bounds",
+    "original": "VCD_TARGET window out of bounds",
+    "translation": "VCD_TARGET window out of bounds"
+  },
+  {
+    "index": 10940,
+    "key": "error.message.decoder_target_size",
+    "original": "decoder target window overflows a usize_t",
+    "translation": "decoder target window overflows a usize_t"
+  },
+  {
+    "index": 10941,
+    "key": "error.message.decoder_window_limit",
+    "original": "hard window size exceeded",
+    "translation": "hard window size exceeded"
+  },
+  {
+    "index": 10942,
+    "key": "error.message.decoder_delta_flags_unknown",
+    "original": "unrecognized delta indicator bits set",
+    "translation": "unrecognized delta indicator bits set"
+  },
+  {
+    "index": 10943,
+    "key": "error.message.decoder_delta_flags_invalid",
+    "original": "invalid delta indicator bits set",
+    "translation": "invalid delta indicator bits set"
+  },
+  {
+    "index": 10944,
+    "key": "error.message.decoder_encoding_length",
+    "original": "incorrect encoding length (redundent)",
+    "translation": "incorrect encoding length (redundent)"
+  },
+  {
+    "index": 10945,
+    "key": "error.message.decoder_source_required",
+    "original": "source input required",
+    "translation": "source input required"
+  },
+  {
+    "index": 10946,
+    "key": "error.message.decoder_state",
+    "original": "invalid state",
+    "translation": "invalid state"
+  },
+  {
+    "index": 10947,
+    "key": "error.message.decoder_address_underflow",
+    "original": "address underflow",
+    "translation": "address underflow"
+  },
+  {
+    "index": 10948,
+    "key": "error.message.decoder_memory",
+    "original": "out of memory",
+    "translation": "out of memory"
+  },
+  {
+    "index": 10949,
+    "key": "error.message.decoder_eof",
+    "original": "eof in decode",
+    "translation": "eof in decode"
+  },
+  {
+    "index": 10950,
+    "key": "error.message.decoder_source_copy_address",
+    "original": "source copy address exceeds window size",
+    "translation": "source copy address exceeds window size"
+  },
+  {
+    "index": 10951,
+    "key": "error.message.decoder_target_copy_address",
+    "original": "target copy address exceeds window size",
+    "translation": "target copy address exceeds window size"
+  },
+  {
+    "index": 10952,
+    "key": "error.message.decoder_copy_address",
+    "original": "copy address exceeds window size",
+    "translation": "copy address exceeds window size"
+  },
+  {
+    "index": 10953,
+    "key": "error.message.lzma_preset",
+    "original": "invalid lzma preset",
+    "translation": "invalid lzma preset"
+  },
+  {
+    "index": 10954,
+    "key": "error.message.lzma_initialize",
+    "original": "lzma stream init failed",
+    "translation": "lzma stream init failed"
+  },
+  {
+    "index": 10955,
+    "key": "error.message.lzma_memory",
+    "original": "lzma decoder memory allocation failed",
+    "translation": "lzma decoder memory allocation failed"
+  },
+  {
+    "index": 10956,
+    "key": "error.message.lzma_decode",
+    "original": "lzma decoding error",
+    "translation": "lzma decoding error"
+  },
+  {
+    "index": 10824,
+    "key": "error.message.startup_open",
+    "original": "Cannot open startup screen.",
+    "translation": "Cannot open startup screen."
+  },
+  {
+    "index": 10825,
+    "key": "error.message.startup_read",
+    "original": "Cannot read startup screen.",
+    "translation": "Cannot read startup screen."
+  },
+  {
+    "index": 10826,
+    "key": "error.message.startup_close",
+    "original": "Cannot close startup screen.",
+    "translation": "Cannot close startup screen."
+  },
+  {
+    "index": 10827,
+    "key": "error.message.launcher_file",
+    "original": "Cannot open NitroPatcher3DS.nds.",
+    "translation": "Cannot open NitroPatcher3DS.nds."
+  },
+  {
+    "index": 10828,
+    "key": "error.message.launcher_start",
+    "original": "Cannot start NitroPatcherDS: {detail}",
+    "translation": "Cannot start NitroPatcherDS: {detail}"
+  },
+  {
+    "index": 10957,
+    "key": "error.message.decoder_secondary_eof",
+    "original": "secondary decoder end of input",
+    "translation": "secondary decoder end of input"
+  },
+  {
+    "index": 10958,
+    "key": "error.message.decoder_secondary_garbage",
+    "original": "secondary decoder garbage",
+    "translation": "secondary decoder garbage"
+  },
+  {
+    "index": 10959,
+    "key": "error.message.decoder_secondary_output_size",
+    "original": "secondary decoder invalid output size",
+    "translation": "secondary decoder invalid output size"
+  },
+  {
+    "index": 10960,
+    "key": "error.message.decoder_secondary_unused",
+    "original": "secondary decoder finished with unused input",
+    "translation": "secondary decoder finished with unused input"
+  },
+  {
+    "index": 10961,
+    "key": "error.message.decoder_secondary_short",
+    "original": "secondary decoder short output",
+    "translation": "secondary decoder short output"
+  },
+  {
+    "index": 10962,
+    "key": "error.message.decoder_secondary_group",
+    "original": "invalid secondary encoder group number",
+    "translation": "invalid secondary encoder group number"
+  },
+  {
+    "index": 10963,
+    "key": "error.message.decoder_secondary_sector",
+    "original": "invalid secondary encoder sector size",
+    "translation": "invalid secondary encoder sector size"
+  },
+  {
+    "index": 10964,
+    "key": "error.message.decoder_secondary_code",
+    "original": "secondary decoder invalid code",
+    "translation": "secondary decoder invalid code"
+  },
+  {
+    "index": 10965,
+    "key": "error.message.decoder_secondary_repeat",
+    "original": "secondary decoder invalid repeat code",
+    "translation": "secondary decoder invalid repeat code"
+  },
+  {
+    "index": 10966,
+    "key": "error.message.decoder_secondary_input",
+    "original": "secondary decoder invalid input",
+    "translation": "secondary decoder invalid input"
+  },
+  {
+    "index": 10967,
+    "key": "error.message.decoder_integer_overflow",
+    "original": "overflow in decode_integer",
+    "translation": "overflow in decode_integer"
+  },
+  {
+    "index": 10968,
+    "key": "error.message.decoder_integer_eof",
+    "original": "end-of-input in read_integer",
+    "translation": "end-of-input in read_integer"
+  },
+  {
+    "index": 10969,
+    "key": "error.message.decoder_integer_read_overflow",
+    "original": "overflow in read_intger",
+    "translation": "overflow in read_intger"
+  },
+  {
+    "index": 10970,
+    "key": "error.message.decoder_fgk_unavailable",
+    "original": "unavailable secondary compressor: FGK Adaptive Huffman",
+    "translation": "unavailable secondary compressor: FGK Adaptive Huffman"
+  },
+  {
+    "index": 10971,
+    "key": "error.message.decoder_djw_unavailable",
+    "original": "unavailable secondary compressor: DJW Static Huffman",
+    "translation": "unavailable secondary compressor: DJW Static Huffman"
+  },
+  {
+    "index": 10972,
+    "key": "error.message.decoder_lzma_unavailable",
+    "original": "unavailable secondary compressor: LZMA",
+    "translation": "unavailable secondary compressor: LZMA"
+  },
+  {
+    "index": 135,
+    "key": "error.checksum.actual",
+    "original": "Actual: {detail}",
+    "translation": "Actual checksum: {detail}"
+  },
+  {
+    "index": 136,
+    "key": "error.checksum.expected",
+    "original": "Expected: {detail}",
+    "translation": "Expected checksum: {detail}"
   }
 ]

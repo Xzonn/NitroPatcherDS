@@ -74,6 +74,9 @@ void planPatchProgress(np3d::SourcePtr card, const std::vector<std::string>& pat
 void finishPatchProgress(bool reused) {
     np3d::progress(reused ? "Patch cache reused" : "Patch cache prepared", 1, 1);
     np3d::setProgressHandler(nullptr);
+    plannedCard.reset();
+    plannedPaths.clear();
+    plan = {};
 }
 bool confirmCheatPreparation() {
     uint64_t paused = np3d::preparationMilliseconds();

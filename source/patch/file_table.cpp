@@ -40,14 +40,6 @@ void FileTable::reserve(uint32_t rows, uint32_t bytes) {
     names = std::make_unique<Cached>(text);
 }
 
-FileTable::~FileTable() { flush(); }
-
-void FileTable::flush() {
-    if (pages)
-        for (auto& item : *pages)
-            flush(item);
-}
-
 void FileTable::flush(Page& item) {
     if (item.dirty) {
         records->write(item.first * sizeof(Record), item.records.data(),

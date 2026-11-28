@@ -35,5 +35,5 @@ void clearCache();
 void repairStorage();
 bool confirm(const std::string& detail);
 void error(const std::string& detail, bool mismatch = false);
-[[noreturn]] void fatal(const std::string& detail);
+void fatal(const std::string& detail);
 }

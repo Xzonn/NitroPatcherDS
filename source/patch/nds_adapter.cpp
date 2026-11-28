@@ -1,6 +1,8 @@
 #include "nds_adapter.h"
 #include "filename.h"
 #include <cstring>
+#include <cerrno>
+#include <exception>
 #include <set>
 
 Header header;
@@ -13,8 +15,16 @@ void (*ndsFileVisitor)(const char*, const char*, unsigned int, unsigned int, uns
 void (*ndsDirectoryVisitor)(const char*, unsigned int, unsigned int, bool);
 extern void ExtractDirectory(const char*, unsigned int);
 static std::set<unsigned int> directories;
+static std::exception_ptr readerError;
 
-void ndsRequire(bool condition, const char* message) { np3d::patchRequire(condition, message); }
+void ndsRequire(bool condition, const char* message) {
+    if (readerError) {
+        auto error = readerError;
+        readerError = nullptr;
+        std::rethrow_exception(error);
+    }
+    np3d::patchRequire(condition, message);
+}
 
 void ndsDirectoryCheck(const char* prefix, unsigned int id) {
     NP3D_PREPARE_LOG("NDS directory id=" + std::to_string(id) + " path=" + prefix);
@@ -85,7 +95,13 @@ static ssize_t readCookie(void* opaque, char* output, size_t length) {
 #endif
     auto& cookie = *static_cast<Cookie*>(opaque);
     uint32_t take = std::min<uint64_t>(length, cookie.source->size - cookie.position);
-    cookie.source->read(cookie.position, output, take);
+    try {
+        cookie.source->read(cookie.position, output, take);
+    } catch (...) {
+        readerError = std::current_exception();
+        errno = EIO;
+        return -1;
+    }
     cookie.position += take;
     return take;
 }
@@ -97,7 +113,13 @@ static fpos_t seekCookie(void* opaque, fpos_t offset, int origin) {
                         : origin == SEEK_END ? cookie.source->size
                                              : 0) +
                        int64_t(offset);
-    require(position >= 0 && uint64_t(position) <= cookie.source->size, "NDS directory seek outside ROM");
+    try {
+        require(position >= 0 && uint64_t(position) <= cookie.source->size, "NDS directory seek outside ROM");
+    } catch (...) {
+        readerError = std::current_exception();
+        errno = EINVAL;
+        return -1;
+    }
     cookie.position = position;
     return position;
 }
@@ -105,7 +127,13 @@ static fpos_t seekCookie(void* opaque, fpos_t offset, int origin) {
 static int seekCookie(void* opaque, off64_t* offset, int origin) {
     auto& cookie = *static_cast<Cookie*>(opaque);
     int64_t position = (origin == SEEK_CUR ? cookie.position : origin == SEEK_END ? cookie.source->size : 0) + *offset;
-    require(position >= 0 && uint64_t(position) <= cookie.source->size, "NDS directory seek outside ROM");
+    try {
+        require(position >= 0 && uint64_t(position) <= cookie.source->size, "NDS directory seek outside ROM");
+    } catch (...) {
+        readerError = std::current_exception();
+        errno = EINVAL;
+        return -1;
+    }
     cookie.position = position;
     *offset = position;
     return 0;
@@ -115,6 +143,7 @@ static int seekCookie(void* opaque, off64_t* offset, int origin) {
 FileTable enumerateFiles(SourcePtr source, const Header& value, Workspace& work, bool canonical,
                          std::vector<NamedDirectory>* outputDirectories) {
     Cookie cookie{source};
+    readerError = nullptr;
 #ifdef ARM9
     fNDS = funopen(&cookie, readCookie, nullptr, seekCookie, nullptr);
 #else

@@ -52,26 +52,26 @@ void logPreparation(const std::string& message) {
     if (!preparationLog)
         return;
     int savedError = errno;
-    FILE* output = preparationLog;
+    std::unique_ptr<FILE, decltype(&std::fclose)> output(preparationLog, std::fclose);
     preparationLog = nullptr;
 #ifdef ARM9
     uintptr_t position;
     asm volatile("mov %0, sp" : "=r"(position));
-    require(std::fprintf(output, "[%lu s sp=%08lx] %s\n",
+    require(std::fprintf(output.get(), "[%lu s sp=%08lx] %s\n",
                          static_cast<unsigned long>((preparationMilliseconds() - logStarted) / 1000),
                          static_cast<unsigned long>(position), message.c_str()) >= 0,
 #else
-    require(std::fprintf(output, "[%lu s] %s\n",
+    require(std::fprintf(output.get(), "[%lu s] %s\n",
                          static_cast<unsigned long>((preparationMilliseconds() - logStarted) / 1000),
                          message.c_str()) >= 0,
 #endif
             "Cannot write preparation log");
     uint64_t now = preparationMilliseconds();
     if (now - logFlushed >= 5000) {
-        require(std::fflush(output) == 0, "Cannot flush preparation log");
+        require(std::fflush(output.get()) == 0, "Cannot flush preparation log");
         logFlushed = now;
     }
-    preparationLog = output;
+    preparationLog = output.release();
     errno = savedError;
 }
 
@@ -100,8 +100,10 @@ void finishPreparationLog(bool reused, const std::string& error) {
     FILE* output = preparationLog;
     preparationLog = nullptr;
     if (output) {
-        require(std::fflush(output) == 0 && fsync(fileno(output)) == 0, "Cannot sync preparation log");
-        require(std::fclose(output) == 0, "Cannot close preparation log");
+        bool synced = std::fflush(output) == 0 && fsync(fileno(output)) == 0;
+        int closed = std::fclose(output);
+        require(synced, "Cannot sync preparation log");
+        require(closed == 0, "Cannot close preparation log");
     }
 #ifdef ARM9
     TIMER2_CR = 0;
@@ -134,9 +136,16 @@ void progress(const char* stage, uint32_t completed, uint32_t total, bool bytes,
     if (preparationLog) {
         FILE* output = preparationLog;
         preparationLog = nullptr;
-        require(std::fflush(output) == 0 && fsync(fileno(output)) == 0, "Cannot sync preparation error log");
-        preparationLog = output;
+        bool synced = std::fflush(output) == 0 && fsync(fileno(output)) == 0;
+        int closed = std::fclose(output);
+        require(synced, "Cannot sync preparation error log");
+        require(closed == 0, "Cannot close preparation log");
     }
+    progressHandler = nullptr;
+#ifdef ARM9
+    TIMER2_CR = 0;
+    TIMER3_CR = 0;
+#endif
     if (fatalHandler)
         fatalHandler(message.c_str());
     std::fprintf(stderr, "%s\n", message.c_str());
@@ -167,19 +176,35 @@ Disk::Disk(const std::string& name, const char* mode, bool limited)
     : path(name), pooled(limited), writable(mode[0] != 'r' || std::strchr(mode, '+')) {
     NP3D_PREPARE_LOG("FILE open begin mode=" + std::string(mode) + " path=" + path);
     open(mode);
-    require(std::fseek(handle, 0, SEEK_END) == 0, "Cannot seek " + path);
+    auto release = [this](FILE* output) {
+        std::fclose(output);
+        if (pooled)
+            for (auto& item : openTables)
+                if (item.owner == this)
+                    item.owner = nullptr;
+    };
+    std::unique_ptr<FILE, decltype(release)> opened(handle, release);
+    require(std::fseek(handle, 0, SEEK_END) == 0, "[10105] Cannot seek " + path);
     long length = std::ftell(handle);
-    require(length >= 0 && uint64_t(length) <= 0x40000000, "Invalid file size: " + path);
+    require(length >= 0 && uint64_t(length) <= 0x40000000, "[10112] Invalid file size: " + path);
     size = length;
     position = size;
     NP3D_PREPARE_LOG("FILE open done size=" + std::to_string(size) + " path=" + path);
+    opened.release();
 }
 
-Disk::~Disk() { close(); }
+Disk::~Disk() {
+    if (handle)
+        std::fclose(handle);
+    if (pooled)
+        for (auto& item : openTables)
+            if (item.owner == this)
+                item.owner = nullptr;
+}
 
 void Disk::open(const char* mode) {
+    FileSlot* slot = nullptr;
     if (pooled) {
-        FileSlot* slot = nullptr;
         for (auto& item : openTables) {
             if (item.owner == this) {
                 slot = &item;
@@ -195,52 +220,55 @@ void Disk::open(const char* mode) {
                     slot = &item;
             slot->owner->close();
         }
+    }
+    if (!handle) {
+        handle = std::fopen(path.c_str(), mode);
+        require(handle, "[10101] Cannot open " + path);
+        position = 0;
+        reading = writing = false;
+    }
+    if (slot) {
         slot->owner = this;
         slot->age = ++fileAge;
     }
-    if (handle)
-        return;
-    handle = std::fopen(path.c_str(), mode);
-    require(handle, "Cannot open " + path);
-    position = 0;
-    reading = writing = false;
 }
 
 void Disk::close() {
     if (!handle)
         return;
     NP3D_PREPARE_LOG("FILE close begin " + path);
-    require(std::fclose(handle) == 0, "Cannot close " + path);
+    int result = std::fclose(handle);
     handle = nullptr;
     if (pooled)
         for (auto& item : openTables)
             if (item.owner == this)
                 item.owner = nullptr;
+    require(result == 0, "[10102] Cannot close " + path);
     NP3D_PREPARE_LOG("FILE close done " + path);
 }
 
 void Disk::read(uint32_t offset, void* output, uint32_t length) {
     if (!(offset <= size && length <= size - offset))
-        fail("Read outside " + path);
+        fail("[10113] Read outside " + path);
     if (pooled)
         open(writable ? "r+b" : "rb");
     if ((position != offset || writing) && std::fseek(handle, offset, SEEK_SET) != 0)
-        fail("Cannot seek " + path);
+        fail("[10105] Cannot seek " + path);
     if (std::fread(output, 1, length, handle) != length)
-        fail("Cannot read " + path);
+        fail("[10103] Cannot read " + path);
     position = offset + length;
     reading = true;
     writing = false;
 }
 
 void Disk::write(uint32_t offset, const void* input, uint32_t length) {
-    require(offset <= 0x40000000 && length <= 0x40000000 - offset, "Output exceeds ROM size limit");
+    require(offset <= 0x40000000 && length <= 0x40000000 - offset, "[10119] Output exceeds ROM size limit");
     if (pooled)
         open(writable ? "r+b" : "rb");
     if ((position != offset || reading) && std::fseek(handle, offset, SEEK_SET) != 0)
-        fail("Cannot seek " + path);
+        fail("[10105] Cannot seek " + path);
     if (std::fwrite(input, 1, length, handle) != length)
-        fail("Cannot write " + path);
+        fail("[10104] Cannot write " + path);
     position = offset + length;
     writing = true;
     reading = false;
@@ -252,13 +280,13 @@ void Disk::sync() {
     if (pooled)
         open(writable ? "r+b" : "rb");
     flush();
-    require(fsync(fileno(handle)) == 0, "Cannot sync " + path);
+    require(fsync(fileno(handle)) == 0, "[10107] Cannot sync " + path);
     NP3D_PREPARE_LOG("FILE sync done " + path);
 }
 
 void Disk::flush() {
     if (handle && std::fflush(handle) != 0)
-        fail("Cannot flush " + path);
+        fail("[10106] Cannot flush " + path);
 }
 
 Cached::Cached(SourcePtr source) : input(source) { size = input->size; }
@@ -494,16 +522,16 @@ bool exists(const std::string& path) {
     struct stat info;
     if (stat(path.c_str(), &info) == 0)
         return true;
-    require(errno == ENOENT, "Cannot inspect " + path);
+    require(errno == ENOENT, "[10108] Cannot inspect " + path);
     return false;
 }
 
 void makeDirectory(const std::string& path) {
     if (mkdir(path.c_str(), 0777) == 0)
         return;
-    require(errno == EEXIST, "Cannot create directory " + path);
+    require(errno == EEXIST, "[10114] Cannot create directory " + path);
     struct stat info;
-    require(stat(path.c_str(), &info) == 0 && S_ISDIR(info.st_mode), "Expected directory " + path);
+    require(stat(path.c_str(), &info) == 0 && S_ISDIR(info.st_mode), "[10115] Expected directory " + path);
 }
 
 void removeTree(const std::string& path) {
@@ -512,6 +540,7 @@ void removeTree(const std::string& path) {
     logPreparation("DIRECTORY open " + path);
     DIR* directory = opendir(path.c_str());
     require(directory, "Cannot open directory " + path);
+    std::unique_ptr<DIR, decltype(&closedir)> opened(directory, closedir);
     while (dirent* entry = readdir(directory)) {
         std::string name = entry->d_name;
         if (name == "." || name == "..")
@@ -527,7 +556,7 @@ void removeTree(const std::string& path) {
             logPreparation("FILE remove done " + child);
         }
     }
-    require(closedir(directory) == 0, "Cannot close directory " + path);
+    require(closedir(opened.release()) == 0, "Cannot close directory " + path);
     logPreparation("DIRECTORY remove begin " + path);
     require(rmdir(path.c_str()) == 0, "Cannot remove directory " + path);
     logPreparation("DIRECTORY remove done " + path);

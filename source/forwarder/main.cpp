@@ -16,22 +16,22 @@
 static void showStartup(uint16_t* upper, uint16_t* lower) {
     FILE* image = std::fopen("boot:/ui/startup.bin", "rb");
     if (!image)
-        stopWithMessage("Cannot open startup screen.");
+        stopWithMessage("[10824] Cannot open startup screen.");
     uint16_t row[256];
     for (int y = 0; y < 192; y++) {
         if (std::fread(row, sizeof(uint16_t), 256, image) != 256)
-            stopWithMessage("Cannot read startup screen.");
+            stopWithMessage("[10825] Cannot read startup screen.");
         for (int x = 0; x < 256; x++)
             upper[y * 256 + x] = row[x];
     }
     for (int y = 0; y < 192; y++) {
         if (std::fread(row, sizeof(uint16_t), 256, image) != 256)
-            stopWithMessage("Cannot read startup screen.");
+            stopWithMessage("[10825] Cannot read startup screen.");
         for (int x = 0; x < 128; x++)
             lower[y * 128 + x] = (row[x * 2] & 31) | ((row[x * 2 + 1] & 31) << 8);
     }
     if (std::fclose(image) != 0)
-        stopWithMessage("Cannot close startup screen.");
+        stopWithMessage("[10826] Cannot close startup screen.");
 }
 
 int main() {
@@ -51,17 +51,17 @@ int main() {
     bgUpdate();
     setBrightness(3, 0);
     if (!fatInitDefault())
-        stopWithMessage("Unable to access the SD card.");
+        stopWithMessage("[10812] Unable to access the SD card.");
     const char* arguments[] = {"sd:/nitro-patcher/app/NitroPatcher3DS.nds"};
     struct stat info;
     if (stat(arguments[0], &info) != 0)
-        stopWithMessage("Cannot open NitroPatcher3DS.nds.");
+        stopWithMessage("[10827] Cannot open NitroPatcher3DS.nds.");
     if (!bootFSInit(arguments[0]))
-        stopWithMessage("Cannot open app resources.");
+        stopWithMessage("[10810] Cannot open app resources.");
     showStartup(upper, lower);
     int result = runNds(np3d_load_bin, np3d_load_bin_size, info.st_ino, true, false, false, arguments[0], 1, arguments,
                         false, false, true, true, false, false, -1, 0);
     char message[80];
-    std::snprintf(message, sizeof(message), "Cannot start NitroPatcherDS: %i", result);
+    std::snprintf(message, sizeof(message), "[10828] Cannot start NitroPatcherDS: %i", result);
     stopWithMessage(message);
 }

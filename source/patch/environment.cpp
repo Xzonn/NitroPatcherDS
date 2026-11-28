@@ -110,6 +110,7 @@ void probeFilesystem(FILE* report, const std::string& directory) {
     FILE* output = std::fopen(temporary.c_str(), "wb");
     recordResult(report, "fopen.write", output ? 0 : -1, errno);
     require(output, "Environment probe cannot create sample file");
+    std::unique_ptr<FILE, decltype(&std::fclose)> outputFile(output, std::fclose);
     environmentRecord(report, "fwrite.begin bytes=%u", unsigned(sample.size()));
     errno = 0;
     size_t written = std::fwrite(sample.data(), 1, sample.size(), output);
@@ -127,7 +128,7 @@ void probeFilesystem(FILE* report, const std::string& directory) {
     require(result == 0, "Environment probe cannot sync sample file");
     environmentRecord(report, "fclose.write.begin");
     errno = 0;
-    result = std::fclose(output);
+    result = std::fclose(outputFile.release());
     recordResult(report, "fclose.write", result, errno);
     require(result == 0, "Environment probe cannot close sample file");
 
@@ -144,6 +145,7 @@ void probeFilesystem(FILE* report, const std::string& directory) {
     FILE* input = std::fopen(temporary.c_str(), "rb");
     recordResult(report, "fopen.read", input ? 0 : -1, errno);
     require(input, "Environment probe cannot reopen sample file");
+    std::unique_ptr<FILE, decltype(&std::fclose)> inputFile(input, std::fclose);
     environmentRecord(report, "fseeko.begin");
     errno = 0;
     result = fseeko(input, 1, SEEK_SET);
@@ -166,7 +168,7 @@ void probeFilesystem(FILE* report, const std::string& directory) {
     require(received == sample.size() && actual == sample, "Environment probe sample bytes differ");
     environmentRecord(report, "fclose.read.begin");
     errno = 0;
-    result = std::fclose(input);
+    result = std::fclose(inputFile.release());
     recordResult(report, "fclose.read", result, errno);
     require(result == 0, "Environment probe cannot close sample reader");
 
@@ -179,6 +181,7 @@ void probeFilesystem(FILE* report, const std::string& directory) {
     FILE* stream = fopencookie(&cookie, "rb", functions);
 #endif
     require(stream, "Environment probe cannot open callback reader");
+    std::unique_ptr<FILE, decltype(&std::fclose)> callbackFile(stream, std::fclose);
     environmentRecord(report, "cookie.seek.begin");
     errno = 0;
     result = std::fseek(stream, -1, SEEK_END);
@@ -192,7 +195,7 @@ void probeFilesystem(FILE* report, const std::string& directory) {
     require(received == 1 && last == sample.back(), "Environment probe callback bytes differ");
     environmentRecord(report, "cookie.close.begin");
     errno = 0;
-    result = std::fclose(stream);
+    result = std::fclose(callbackFile.release());
     recordResult(report, "cookie.fclose", result, errno);
     require(result == 0, "Environment probe cannot close callback reader");
 
@@ -206,6 +209,7 @@ void probeFilesystem(FILE* report, const std::string& directory) {
     DIR* entries = opendir(work.c_str());
     recordResult(report, "opendir", entries ? 0 : -1, errno);
     require(entries, "Environment probe cannot open sample directory");
+    std::unique_ptr<DIR, decltype(&closedir)> directoryEntries(entries, closedir);
     bool found = false;
     while (true) {
         environmentRecord(report, "readdir.begin");
@@ -224,7 +228,7 @@ void probeFilesystem(FILE* report, const std::string& directory) {
     require(found, "Environment probe directory entry is missing");
     environmentRecord(report, "closedir.begin");
     errno = 0;
-    result = closedir(entries);
+    result = closedir(directoryEntries.release());
     recordResult(report, "closedir", result, errno);
     require(result == 0, "Environment probe cannot close sample directory");
     environmentRecord(report, "rename.directory.begin");

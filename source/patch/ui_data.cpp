@@ -132,6 +132,7 @@ std::vector<std::string> listRoms(const std::string& root) {
     makeDirectory(root + "/roms");
     DIR* directory = opendir((root + "/roms").c_str());
     require(directory, "Cannot open ROM directory");
+    std::unique_ptr<DIR, decltype(&closedir)> opened(directory, closedir);
     std::vector<std::string> result;
     while (dirent* entry = readdir(directory)) {
         std::string name = entry->d_name;
@@ -143,7 +144,7 @@ std::vector<std::string> listRoms(const std::string& root) {
         if (S_ISREG(info.st_mode))
             result.push_back(path);
     }
-    require(closedir(directory) == 0, "Cannot close ROM directory");
+    require(closedir(opened.release()) == 0, "Cannot close ROM directory");
     std::sort(result.begin(), result.end());
     return result;
 }
@@ -243,13 +244,13 @@ void saveSettings(const std::string& root, const Settings& settings) {
     }
     char* data = cJSON_PrintUnformatted(json.get());
     require(data, "Cannot serialize settings");
+    std::unique_ptr<char, decltype(&cJSON_free)> serialized(data, cJSON_free);
     std::string path = root + "/config/settings.json";
     {
         Disk output(path + ".new", "wb");
         output.write(0, data, std::strlen(data));
         output.sync();
     }
-    cJSON_free(data);
     if (exists(path))
         require(unlink(path.c_str()) == 0, "Cannot replace settings.json");
     require(std::rename((path + ".new").c_str(), path.c_str()) == 0, "Cannot publish settings.json");

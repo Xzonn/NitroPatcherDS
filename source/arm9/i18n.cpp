@@ -11,6 +11,11 @@ std::vector<std::string> languageCodes, languageNames;
 namespace {
 int language = 0;
 std::vector<std::map<std::string, std::string>> catalogs;
+struct ErrorMessage {
+    std::string key;
+    int code;
+};
+std::map<std::string, ErrorMessage> errorMessages;
 const char* const keys[] = {"patch_list.title",
                             "patch_list.start",
                             "patch_list.toggle",
@@ -151,17 +156,62 @@ Json read(const std::string& path) {
     auto bytes = np3d::readResource(path.c_str());
     bytes.push_back(0);
     Json json(cJSON_ParseWithLength(reinterpret_cast<const char*>(bytes.data()), bytes.size()), cJSON_Delete);
-    np3d::require(cJSON_IsArray(json.get()), "Invalid language file: " + path);
+    np3d::require(cJSON_IsArray(json.get()), "[10814] Invalid language file: " + path);
     return json;
 }
 std::string value(const cJSON* json, const char* key) {
     auto item = cJSON_GetObjectItemCaseSensitive(json, key);
-    np3d::require(cJSON_IsString(item), std::string("Missing language field: ") + key);
+    np3d::require(cJSON_IsString(item), std::string("[10815] Missing language field: ") + key);
     return item->valuestring;
+}
+std::pair<int, std::string> localizedError(const std::string& message) {
+    auto separator = message.find(" | ");
+    if (separator != std::string::npos) {
+        auto result = localizedError(message.substr(0, separator));
+        auto newline = message.find('\n', separator);
+        result.second += message.substr(separator, newline == std::string::npos ? newline : newline - separator);
+        if (newline != std::string::npos)
+            result.second += "\n" + localizedError(message.substr(newline + 1)).second;
+        return result;
+    }
+    const auto& catalog = catalogs.at(language);
+    auto found = errorMessages.find(message);
+    if (found != errorMessages.end())
+        return {found->second.code, catalog.at(found->second.key)};
+    const ErrorMessage* match = nullptr;
+    std::string name;
+    size_t length = 0;
+    for (const auto& item : errorMessages) {
+        const auto& translation = catalog.at(item.second.key);
+        if (translation == message)
+            return {item.second.code, translation};
+        for (const auto* pattern : {&item.first, &translation}) {
+            auto placeholder = pattern->find('{');
+            if (placeholder != std::string::npos && pattern->back() == '}' && placeholder > length &&
+                message.compare(0, placeholder, *pattern, 0, placeholder) == 0) {
+                match = &item.second;
+                length = placeholder;
+                name = pattern->substr(placeholder + 1, pattern->size() - placeholder - 2);
+            }
+        }
+    }
+    auto newline = message.find('\n');
+    if (newline != std::string::npos && (!match || length <= newline)) {
+        auto result = localizedError(message.substr(0, newline));
+        result.second += "\n" + localizedError(message.substr(newline + 1)).second;
+        return result;
+    }
+    if (match) {
+        auto detail = localizedError(message.substr(length));
+        return {detail.first ? detail.first : match->code,
+                fmt::format(fmt::runtime(catalog.at(match->key)), fmt::arg(name.c_str(), detail.second))};
+    }
+    return {0, message};
 }
 }
 void loadLanguages() {
     catalogs.clear();
+    errorMessages.clear();
     languageCodes.clear();
     languageNames.clear();
     auto manifest = read("languages/languages.json");
@@ -170,27 +220,46 @@ void loadLanguages() {
         languageNames.push_back(value(item, "name"));
         auto json = read("languages/" + value(item, "code") + ".json");
         std::map<std::string, std::string> catalog;
-        for (auto record = json->child; record; record = record->next)
-            catalog[value(record, "key")] = value(record, "translation");
+        for (auto record = json->child; record; record = record->next) {
+            auto key = value(record, "key");
+            catalog[key] = value(record, "translation");
+            if (key.compare(0, 14, "error.message.") == 0 || key == keys[int(Text::DSModeXdelta)] ||
+                key == keys[int(Text::DSModeMd5Required)] || key == keys[int(Text::CheatMissing)] ||
+                key == keys[int(Text::CheatNotFound)] || key == keys[int(Text::CheatChanged)] ||
+                key == keys[int(Text::CheatTooLarge)] || key == keys[int(Text::CheatInvalid)] ||
+                key == keys[int(Text::StorageIoError)] || key == keys[int(Text::StorageDamaged)] ||
+                key == keys[int(Text::StorageAmbiguous)] || key == keys[int(Text::StorageUnsupported)] ||
+                key == keys[int(Text::StorageBusy)] || key == keys[int(Text::StorageMemory)]) {
+                errorMessages[value(record, "original")] = {
+                    key, cJSON_GetObjectItemCaseSensitive(record, "index")->valueint};
+            } else if (key.compare(0, 15, "error.checksum.") == 0)
+                errorMessages[value(record, "original")] = {key, 0};
+        }
         catalogs.push_back(std::move(catalog));
     }
     LanguageCount = catalogs.size();
-    np3d::require(LanguageCount > 0, "No embedded interface languages");
+    np3d::require(LanguageCount > 0, "[10816] No embedded interface languages");
 }
 const char* tr(Text key) {
     auto found = catalogs.at(language).find(keys[int(key)]);
-    np3d::require(found != catalogs.at(language).end(), std::string("Missing translation: ") + keys[int(key)]);
+    np3d::require(found != catalogs.at(language).end(), std::string("[10817] Missing translation: ") + keys[int(key)]);
     return found->second.c_str();
 }
 const char* tr(const std::string& code, Text key) {
     int index = languageIndex(code);
-    np3d::require(index >= 0, "Missing interface language: " + code);
+    np3d::require(index >= 0, "[10818] Missing interface language: " + code);
     auto found = catalogs[index].find(keys[int(key)]);
-    np3d::require(found != catalogs[index].end(), std::string("Missing translation: ") + keys[int(key)]);
+    np3d::require(found != catalogs[index].end(), std::string("[10817] Missing translation: ") + keys[int(key)]);
     return found->second.c_str();
 }
 void setLanguage(int index) { language = index; }
 int currentLanguage() { return language; }
+std::string errorText(const std::string& message) {
+    auto result = localizedError(message.size() >= 8 && message[0] == '[' && message[6] == ']' && message[7] == ' '
+                                     ? message.substr(8)
+                                     : message);
+    return result.first ? fmt::format("[{:05}] {}", result.first, result.second) : result.second;
+}
 int languageIndex(const std::string& code) {
     for (int index = 0; index < LanguageCount; index++)
         if (code == languageCodes[index])

@@ -218,8 +218,8 @@
   {
     "index": 37,
     "key": "error.fatal_body",
-    "original": "Record the error details and reopen the app.",
-    "translation": "詳細を記録してアプリを起動し直してください。"
+    "original": "The current operation stopped. Press B to return and select a game again.",
+    "translation": "現在の操作を中止しました。B で戻ると、ゲームを選び直せます。"
   },
   {
     "index": 38,
@@ -802,5 +802,2291 @@
     "key": "common.default",
     "original": "Default",
     "translation": "既定"
+  },
+  {
+    "index": 10001,
+    "key": "error.message.card_reset",
+    "original": "Cannot reset the Game Card",
+    "translation": "ゲームカードをリセットできません。"
+  },
+  {
+    "index": 10002,
+    "key": "error.message.card_dsi_mode",
+    "original": "This Game Card requires DSi mode.",
+    "translation": "このゲームカードには DSi モードが必要です。"
+  },
+  {
+    "index": 10003,
+    "key": "error.message.card_initialize",
+    "original": "Cannot initialize Game Card for patch preparation",
+    "translation": "パッチの準備に必要なゲームカードの初期化に失敗しました。"
+  },
+  {
+    "index": 10004,
+    "key": "error.message.card_size",
+    "original": "Game Card exceeds supported ROM size",
+    "translation": "ゲームカードの ROM サイズが対応範囲を超えています。"
+  },
+  {
+    "index": 10005,
+    "key": "error.message.card_secure_checksum",
+    "original": "Game Card secure area checksum mismatch",
+    "translation": "ゲームカードのセキュアエリアのチェックサムが一致しません。"
+  },
+  {
+    "index": 10006,
+    "key": "error.message.card_read_range",
+    "original": "Read outside Game Card",
+    "translation": "読み取り位置がゲームカードの範囲外です。"
+  },
+  {
+    "index": 10007,
+    "key": "error.message.card_dsi_read",
+    "original": "Reading DSi cartridge regions requires DSi mode",
+    "translation": "カードの DSi 領域を読み取るには DSi モードが必要です。"
+  },
+  {
+    "index": 10008,
+    "key": "error.message.card_banner_checksum",
+    "original": "Game Card banner checksum mismatch",
+    "translation": "ゲームカードのアイコンとタイトルデータのチェックサムが一致しません。"
+  },
+  {
+    "index": 10009,
+    "key": "error.message.rom_open",
+    "original": "Cannot open this Nintendo DS ROM.",
+    "translation": "この Nintendo DS ROM ファイルを開けません。"
+  },
+  {
+    "index": 10010,
+    "key": "error.message.rom_header_checksum",
+    "original": "ROM header checksum mismatch.",
+    "translation": "ROM ヘッダーのチェックサムが一致しません。"
+  },
+  {
+    "index": 10011,
+    "key": "error.message.rom_dsi_unsupported",
+    "original": "DSi-exclusive ROMs and DSiWare are unsupported.",
+    "translation": "DSi 専用 ROM と DSiウェアには対応していません。"
+  },
+  {
+    "index": 10012,
+    "key": "error.message.rom_save_type",
+    "original": "Unknown save type for this ROM.",
+    "translation": "この ROM のセーブ形式を識別できません。"
+  },
+  {
+    "index": 10013,
+    "key": "error.message.rom_save_create",
+    "original": "Cannot create ROM save file.",
+    "translation": "ROM のセーブファイルを作成できません。"
+  },
+  {
+    "index": 10014,
+    "key": "error.message.source_path_length",
+    "original": "Source ROM path is too long.",
+    "translation": "元の ROM ファイルのパスが長すぎます。"
+  },
+  {
+    "index": 10015,
+    "key": "error.message.return_path_length",
+    "original": "App path is too long for returning from a game.",
+    "translation": "アプリのパスが長すぎるため、ゲームからの復帰先を設定できません。"
+  },
+  {
+    "index": 10016,
+    "key": "error.message.cache_path_length",
+    "original": "Cache path exceeds launch descriptor capacity",
+    "translation": "キャッシュのパスが起動情報に格納できる長さを超えています。"
+  },
+  {
+    "index": 10017,
+    "key": "error.message.launch_file",
+    "original": "Cannot locate launch file: {detail}",
+    "translation": "起動ファイルが見つかりません：{detail}"
+  },
+  {
+    "index": 10018,
+    "key": "error.message.launch_game",
+    "original": "Cannot start patched game: {detail}",
+    "translation": "パッチ適用後のゲームを起動できません。戻り値：{detail}"
+  },
+  {
+    "index": 10019,
+    "key": "error.message.card_prefix_replace",
+    "original": "Cannot replace card prefix",
+    "translation": "カードの先頭データを置き換えられません。"
+  },
+  {
+    "index": 10020,
+    "key": "error.message.card_prefix_publish",
+    "original": "Cannot publish card prefix",
+    "translation": "カードの先頭データを保存できません。"
+  },
+  {
+    "index": 10021,
+    "key": "error.message.resource_replace",
+    "original": "Cannot replace launch resource",
+    "translation": "起動リソースを置き換えられません。"
+  },
+  {
+    "index": 10022,
+    "key": "error.message.resource_publish",
+    "original": "Cannot publish launch resource",
+    "translation": "起動リソースを保存できません。"
+  },
+  {
+    "index": 10023,
+    "key": "error.message.resource_version_replace",
+    "original": "Cannot replace launch resource version",
+    "translation": "起動リソースのバージョン情報を置き換えられません。"
+  },
+  {
+    "index": 10024,
+    "key": "error.message.resource_version_publish",
+    "original": "Cannot publish launch resource version",
+    "translation": "起動リソースのバージョン情報を保存できません。"
+  },
+  {
+    "index": 10025,
+    "key": "error.message.patch_memory",
+    "original": "Not enough memory to prepare this patch",
+    "translation": "メモリ不足のため、このパッチを準備できません。"
+  },
+  {
+    "index": 10026,
+    "key": "error.message.card_md5",
+    "original": "XZP does not match this Game Card (MD5 mismatch)",
+    "translation": "XZP パッチと現在のゲームカードの MD5 が一致しません。"
+  },
+  {
+    "index": 10027,
+    "key": "error.message.sequence_md5",
+    "original": "XZP does not match the current input in the selected patch sequence (MD5 mismatch)",
+    "translation": "XZP パッチと、選択した適用順序での現在の入力の MD5 が一致しません。"
+  },
+  {
+    "index": 10101,
+    "key": "error.message.file_open",
+    "original": "Cannot open {detail}",
+    "translation": "ファイルを開けません：{detail}"
+  },
+  {
+    "index": 10102,
+    "key": "error.message.file_close",
+    "original": "Cannot close {detail}",
+    "translation": "ファイルを閉じられません：{detail}"
+  },
+  {
+    "index": 10103,
+    "key": "error.message.file_read",
+    "original": "Cannot read {detail}",
+    "translation": "ファイルを読み取れません：{detail}"
+  },
+  {
+    "index": 10104,
+    "key": "error.message.file_write",
+    "original": "Cannot write {detail}",
+    "translation": "ファイルに書き込めません：{detail}"
+  },
+  {
+    "index": 10105,
+    "key": "error.message.file_seek",
+    "original": "Cannot seek {detail}",
+    "translation": "ファイルの読み書き位置を移動できません：{detail}"
+  },
+  {
+    "index": 10106,
+    "key": "error.message.file_flush",
+    "original": "Cannot flush {detail}",
+    "translation": "ファイルの書き込みバッファをフラッシュできません：{detail}"
+  },
+  {
+    "index": 10107,
+    "key": "error.message.file_sync",
+    "original": "Cannot sync {detail}",
+    "translation": "ファイルをメモリーカードに同期できません：{detail}"
+  },
+  {
+    "index": 10108,
+    "key": "error.message.file_inspect",
+    "original": "Cannot inspect {detail}",
+    "translation": "ファイル情報を取得できません：{detail}"
+  },
+  {
+    "index": 10109,
+    "key": "error.message.file_remove",
+    "original": "Cannot remove {detail}",
+    "translation": "ファイルを削除できません：{detail}"
+  },
+  {
+    "index": 10110,
+    "key": "error.message.file_replace",
+    "original": "Cannot replace {detail}",
+    "translation": "ファイルを置き換えられません：{detail}"
+  },
+  {
+    "index": 10111,
+    "key": "error.message.file_publish",
+    "original": "Cannot publish {detail}",
+    "translation": "ファイルを保存できません：{detail}"
+  },
+  {
+    "index": 10112,
+    "key": "error.message.file_size",
+    "original": "Invalid file size: {detail}",
+    "translation": "ファイルサイズが無効です：{detail}"
+  },
+  {
+    "index": 10113,
+    "key": "error.message.file_read_range",
+    "original": "Read outside {detail}",
+    "translation": "読み取り位置がファイルの範囲外です：{detail}"
+  },
+  {
+    "index": 10114,
+    "key": "error.message.directory_create",
+    "original": "Cannot create directory {detail}",
+    "translation": "フォルダーを作成できません：{detail}"
+  },
+  {
+    "index": 10115,
+    "key": "error.message.directory_expected",
+    "original": "Expected directory {detail}",
+    "translation": "指定されたパスはフォルダーである必要があります：{detail}"
+  },
+  {
+    "index": 10116,
+    "key": "error.message.directory_open",
+    "original": "Cannot open directory {detail}",
+    "translation": "フォルダーを開けません：{detail}"
+  },
+  {
+    "index": 10117,
+    "key": "error.message.directory_close",
+    "original": "Cannot close directory {detail}",
+    "translation": "フォルダーを閉じられません：{detail}"
+  },
+  {
+    "index": 10118,
+    "key": "error.message.directory_remove",
+    "original": "Cannot remove directory {detail}",
+    "translation": "フォルダーを削除できません：{detail}"
+  },
+  {
+    "index": 10119,
+    "key": "error.message.output_size",
+    "original": "Output exceeds ROM size limit",
+    "translation": "出力データが ROM サイズの上限を超えています。"
+  },
+  {
+    "index": 10120,
+    "key": "error.message.cached_read_range",
+    "original": "Read outside cached source",
+    "translation": "読み取り位置がキャッシュデータの範囲外です。"
+  },
+  {
+    "index": 10121,
+    "key": "error.message.slice_range",
+    "original": "Slice outside source",
+    "translation": "データの切り出し範囲が元データの範囲外です。"
+  },
+  {
+    "index": 10122,
+    "key": "error.message.slice_read_range",
+    "original": "Read outside source slice",
+    "translation": "読み取り位置が切り出したデータの範囲外です。"
+  },
+  {
+    "index": 10123,
+    "key": "error.message.mapping_format",
+    "original": "Unsupported cache mapping format",
+    "translation": "このキャッシュのマッピング形式には対応していません。"
+  },
+  {
+    "index": 10124,
+    "key": "error.message.mapping_incomplete",
+    "original": "Incomplete cache mapping",
+    "translation": "キャッシュのマッピングデータが不完全です。"
+  },
+  {
+    "index": 10125,
+    "key": "error.message.virtual_rom_incomplete",
+    "original": "Incomplete virtual ROM",
+    "translation": "仮想 ROM のデータが不完全です。"
+  },
+  {
+    "index": 10126,
+    "key": "error.message.mapping_index",
+    "original": "Mapping entry outside table",
+    "translation": "マッピング項目のインデックスがテーブルの範囲外です。"
+  },
+  {
+    "index": 10127,
+    "key": "error.message.mapping_range",
+    "original": "Invalid cache mapping range",
+    "translation": "キャッシュのマッピング範囲が無効です。"
+  },
+  {
+    "index": 10128,
+    "key": "error.message.mapping_source",
+    "original": "Invalid cache data source",
+    "translation": "キャッシュのデータソースが無効です。"
+  },
+  {
+    "index": 10129,
+    "key": "error.message.virtual_rom_address",
+    "original": "Address outside virtual ROM",
+    "translation": "アクセス先のアドレスが仮想 ROM の範囲外です。"
+  },
+  {
+    "index": 10130,
+    "key": "error.message.mapping_gap",
+    "original": "Virtual ROM mapping has a gap",
+    "translation": "仮想 ROM のマッピングに未割り当ての領域があります。"
+  },
+  {
+    "index": 10131,
+    "key": "error.message.virtual_rom_size",
+    "original": "Virtual ROM exceeds size limit",
+    "translation": "仮想 ROM がサイズの上限を超えています。"
+  },
+  {
+    "index": 10132,
+    "key": "error.message.copy_range",
+    "original": "Copy outside source",
+    "translation": "コピー範囲が元データの範囲外です。"
+  },
+  {
+    "index": 10133,
+    "key": "error.message.mapping_unregistered",
+    "original": "Unregistered mapping source",
+    "translation": "マッピングで未登録のデータソースが使われています。"
+  },
+  {
+    "index": 10134,
+    "key": "error.message.virtual_rom_read_range",
+    "original": "Read outside virtual ROM",
+    "translation": "読み取り位置が仮想 ROM の範囲外です。"
+  },
+  {
+    "index": 10135,
+    "key": "error.message.cache_fill",
+    "original": "Invalid cache fill byte",
+    "translation": "キャッシュの埋め込みバイトが無効です。"
+  },
+  {
+    "index": 10136,
+    "key": "error.message.cache_source_range",
+    "original": "Cache source outside file",
+    "translation": "キャッシュが参照する元データがファイルの範囲外です。"
+  },
+  {
+    "index": 10137,
+    "key": "error.message.digest_initialize",
+    "original": "Cannot initialize digest",
+    "translation": "データのハッシュ計算を初期化できません。"
+  },
+  {
+    "index": 10138,
+    "key": "error.message.digest_update",
+    "original": "Cannot update digest",
+    "translation": "データのハッシュを更新できません。"
+  },
+  {
+    "index": 10139,
+    "key": "error.message.digest_finish",
+    "original": "Cannot finish digest",
+    "translation": "データのハッシュ計算を完了できません。"
+  },
+  {
+    "index": 10140,
+    "key": "error.message.digest_calculate",
+    "original": "Cannot calculate digest",
+    "translation": "データのハッシュを計算できません。"
+  },
+  {
+    "index": 10141,
+    "key": "error.message.filename_conversion",
+    "original": "Cannot initialize filename conversion",
+    "translation": "ファイル名の文字コード変換を初期化できません。"
+  },
+  {
+    "index": 10142,
+    "key": "error.message.filename_encoding",
+    "original": "Invalid filename encoding",
+    "translation": "ファイル名の文字コードが無効です。"
+  },
+  {
+    "index": 10143,
+    "key": "error.message.filename_converter_close",
+    "original": "Cannot close filename converter",
+    "translation": "ファイル名の文字コード変換を終了できません。"
+  },
+  {
+    "index": 10201,
+    "key": "error.message.xzp_open",
+    "original": "Cannot open XZP archive",
+    "translation": "XZP パッチファイルを開けません。"
+  },
+  {
+    "index": 10202,
+    "key": "error.message.xzp_count",
+    "original": "XZP contains too many entries",
+    "translation": "XZP パッチ内のファイル数が多すぎます。"
+  },
+  {
+    "index": 10203,
+    "key": "error.message.xzp_directory",
+    "original": "Cannot read XZP directory",
+    "translation": "XZP パッチのファイル一覧を読み取れません。"
+  },
+  {
+    "index": 10204,
+    "key": "error.message.xzp_compression",
+    "original": "Unsupported XZP compression or encryption",
+    "translation": "この XZP パッチの圧縮方式または暗号化方式には対応していません。"
+  },
+  {
+    "index": 10205,
+    "key": "error.message.xzp_size",
+    "original": "XZP uncompressed size exceeds limit",
+    "translation": "XZP パッチの展開後のサイズが上限を超えています。"
+  },
+  {
+    "index": 10206,
+    "key": "error.message.xzp_close",
+    "original": "Cannot close XZP archive",
+    "translation": "XZP パッチファイルを閉じられません。"
+  },
+  {
+    "index": 10207,
+    "key": "error.message.xzp_entry_missing",
+    "original": "Missing XZP entry: {detail}",
+    "translation": "XZP パッチにファイルがありません：{detail}"
+  },
+  {
+    "index": 10208,
+    "key": "error.message.xzp_extract",
+    "original": "Cannot initialize XZP extraction: {detail}",
+    "translation": "XZP パッチ内のファイルの展開を開始できません：{detail}"
+  },
+  {
+    "index": 10209,
+    "key": "error.message.xzp_read_order",
+    "original": "Nonsequential XZP entry read",
+    "translation": "XZP パッチ内のファイルの読み取り順序が不正です。"
+  },
+  {
+    "index": 10210,
+    "key": "error.message.xzp_decode",
+    "original": "Cannot decode XZP entry: {detail}",
+    "translation": "XZP パッチ内のファイルをデコードできません：{detail}"
+  },
+  {
+    "index": 10211,
+    "key": "error.message.xzp_incomplete",
+    "original": "Incomplete XZP entry",
+    "translation": "XZP パッチ内のファイルデータが不完全です。"
+  },
+  {
+    "index": 10212,
+    "key": "error.message.xzp_verify",
+    "original": "Cannot verify XZP entry: {detail}",
+    "translation": "XZP パッチ内のファイルの検証に失敗しました：{detail}"
+  },
+  {
+    "index": 10213,
+    "key": "error.message.xzp_version_field",
+    "original": "metadata.json formatVersion must be a positive safe integer",
+    "translation": "metadata.json の formatVersion は正の安全な整数である必要があります。"
+  },
+  {
+    "index": 10214,
+    "key": "error.message.xzp_version",
+    "original": "Unsupported XZP format version",
+    "translation": "この XZP パッチ形式のバージョンには対応していません。"
+  },
+  {
+    "index": 10215,
+    "key": "error.message.patch_readme",
+    "original": "Cannot read patch README",
+    "translation": "パッチの説明ファイルを読み取れません。"
+  },
+  {
+    "index": 10216,
+    "key": "error.message.patch_info_encoding",
+    "original": "Patch information is not UTF-8",
+    "translation": "パッチ情報の文字コードが UTF-8 ではありません。"
+  },
+  {
+    "index": 10217,
+    "key": "error.message.cache_metadata",
+    "original": "Cannot serialize cache metadata",
+    "translation": "キャッシュのメタデータを生成できません。"
+  },
+  {
+    "index": 10218,
+    "key": "error.message.card_identity",
+    "original": "Invalid card identity cache",
+    "translation": "ゲームカードの識別キャッシュが無効です。"
+  },
+  {
+    "index": 10219,
+    "key": "error.message.cached_digest",
+    "original": "Invalid cached ROM digest",
+    "translation": "キャッシュ内の ROM ハッシュが無効です。"
+  },
+  {
+    "index": 10220,
+    "key": "error.message.cache_index",
+    "original": "Invalid patch cache index",
+    "translation": "パッチのキャッシュインデックスが無効です。"
+  },
+  {
+    "index": 10221,
+    "key": "error.message.cache_identity",
+    "original": "Invalid patch cache identity",
+    "translation": "パッチキャッシュの識別情報が無効です。"
+  },
+  {
+    "index": 10222,
+    "key": "error.message.cache_index_read",
+    "original": "Cannot read patch cache index",
+    "translation": "パッチのキャッシュインデックスを読み取れません。"
+  },
+  {
+    "index": 10223,
+    "key": "error.message.cache_index_close",
+    "original": "Cannot close patch cache index",
+    "translation": "パッチのキャッシュインデックス用フォルダーを閉じられません。"
+  },
+  {
+    "index": 10224,
+    "key": "error.message.patches_open",
+    "original": "Cannot open patches directory",
+    "translation": "パッチのフォルダーを開けません。"
+  },
+  {
+    "index": 10225,
+    "key": "error.message.patches_close",
+    "original": "Cannot close patches directory",
+    "translation": "パッチのフォルダーを閉じられません。"
+  },
+  {
+    "index": 10226,
+    "key": "error.message.patch_location",
+    "original": "Place patches in nitro-patcher/patches",
+    "translation": "パッチを nitro-patcher/patches フォルダーに置いてください。"
+  },
+  {
+    "index": 10227,
+    "key": "error.message.cache_recover",
+    "original": "Cannot recover completed cache",
+    "translation": "完成済みのキャッシュを復元できません。"
+  },
+  {
+    "index": 10228,
+    "key": "error.message.patch_md5_file",
+    "original": "Invalid md5.txt in XZP",
+    "translation": "XZP パッチ内の md5.txt が無効です。"
+  },
+  {
+    "index": 10229,
+    "key": "error.message.cache_publish",
+    "original": "Cannot publish prepared cache",
+    "translation": "準備済みのキャッシュを保存できません。"
+  },
+  {
+    "index": 10230,
+    "key": "error.message.cached_rom_length",
+    "original": "Invalid cached ROM length",
+    "translation": "キャッシュ内の ROM の長さが無効です。"
+  },
+  {
+    "index": 10231,
+    "key": "error.message.patch_selection_empty",
+    "original": "No patches selected",
+    "translation": "パッチが選択されていません。"
+  },
+  {
+    "index": 10301,
+    "key": "error.message.overlay_table_replacement",
+    "original": "Invalid replacement overlay table",
+    "translation": "置き換え用のオーバーレイテーブルが無効です。"
+  },
+  {
+    "index": 10302,
+    "key": "error.message.nitrofs_path",
+    "original": "Invalid NitroFS path: {detail}",
+    "translation": "NitroFS のパスが無効です：{detail}"
+  },
+  {
+    "index": 10303,
+    "key": "error.message.fnt_depth",
+    "original": "FNT directory depth exceeds 256",
+    "translation": "FNT のフォルダー階層が 256 階層を超えています。"
+  },
+  {
+    "index": 10304,
+    "key": "error.message.rom_file_conflict",
+    "original": "ROM path conflicts with a file: {detail}",
+    "translation": "ROM のパスが既存のファイルと競合しています：{detail}"
+  },
+  {
+    "index": 10305,
+    "key": "error.message.rom_directory_conflict",
+    "original": "ROM path conflicts with a directory: {detail}",
+    "translation": "ROM のパスが既存のフォルダーと競合しています：{detail}"
+  },
+  {
+    "index": 10306,
+    "key": "error.message.fnt_count",
+    "original": "FNT directory count exceeds 4096",
+    "translation": "FNT のフォルダー数が 4096 個を超えています。"
+  },
+  {
+    "index": 10307,
+    "key": "error.message.file_id_limit",
+    "original": "Filesystem file IDs exceed 0xEFFF",
+    "translation": "ファイルシステムのファイル ID が 0xEFFF を超えています。"
+  },
+  {
+    "index": 10308,
+    "key": "error.message.virtual_rom_write_range",
+    "original": "Write outside virtual ROM",
+    "translation": "書き込み位置が仮想 ROM の範囲外です。"
+  },
+  {
+    "index": 10309,
+    "key": "error.message.secure_area_truncated",
+    "original": "Secure area is truncated",
+    "translation": "セキュアエリアのデータが途中で切れています。"
+  },
+  {
+    "index": 10310,
+    "key": "error.message.banner_truncated",
+    "original": "Animated banner is truncated",
+    "translation": "アニメーションアイコンのデータが途中で切れています。"
+  },
+  {
+    "index": 10311,
+    "key": "error.message.dsi_file_missing",
+    "original": "Missing DSi file: {detail}",
+    "translation": "DSi ファイルがありません：{detail}"
+  },
+  {
+    "index": 10312,
+    "key": "error.message.arm9_secure_truncated",
+    "original": "ARM9 secure area is truncated",
+    "translation": "ARM9 セキュアエリアのデータが途中で切れています。"
+  },
+  {
+    "index": 10313,
+    "key": "error.message.nds_header_truncated",
+    "original": "NDS header is truncated",
+    "translation": "NDS ヘッダーのデータが途中で切れています。"
+  },
+  {
+    "index": 10314,
+    "key": "error.message.rom_unit_code",
+    "original": "Unsupported ROM unit code for XZP format 2",
+    "translation": "XZP 形式 2 はこの ROM の本体種別コードに対応していません。"
+  },
+  {
+    "index": 10315,
+    "key": "error.message.nds_header_size",
+    "original": "Invalid NDS header size",
+    "translation": "NDS ヘッダーのサイズが無効です。"
+  },
+  {
+    "index": 10316,
+    "key": "error.message.dsi_header_truncated",
+    "original": "DSi header is truncated",
+    "translation": "DSi ヘッダーのデータが途中で切れています。"
+  },
+  {
+    "index": 10317,
+    "key": "error.message.nds_allocation_range",
+    "original": "NDS allocation outside ROM",
+    "translation": "NDS のファイル割り当て範囲が ROM の範囲外です。"
+  },
+  {
+    "index": 10318,
+    "key": "error.message.overlay_table_size",
+    "original": "Invalid NDS overlay table size",
+    "translation": "NDS オーバーレイテーブルのサイズが無効です。"
+  },
+  {
+    "index": 10319,
+    "key": "error.message.overlay_file_id",
+    "original": "Overlay file ID outside FAT",
+    "translation": "オーバーレイのファイル ID が FAT の範囲外です。"
+  },
+  {
+    "index": 10320,
+    "key": "error.message.fnt_duplicate_path",
+    "original": "Duplicate FNT path",
+    "translation": "FNT に重複するパスがあります。"
+  },
+  {
+    "index": 10321,
+    "key": "error.message.fnt_add_conflict",
+    "original": "Adding files conflicts with an fnt.bin replacement",
+    "translation": "ファイルの追加と fnt.bin の置き換えが競合しています。"
+  },
+  {
+    "index": 10322,
+    "key": "error.message.system_file_missing",
+    "original": "Missing system file: {detail}",
+    "translation": "システムファイルがありません：{detail}"
+  },
+  {
+    "index": 10323,
+    "key": "error.message.overlay_path",
+    "original": "Invalid overlay path: {detail}",
+    "translation": "オーバーレイのパスが無効です：{detail}"
+  },
+  {
+    "index": 10324,
+    "key": "error.message.overlay_requires_table",
+    "original": "New overlay requires {detail}",
+    "translation": "新しいオーバーレイには対応するテーブルが必要です：{detail}"
+  },
+  {
+    "index": 10325,
+    "key": "error.message.overlay_duplicate_id",
+    "original": "Duplicate overlay ID: {detail}",
+    "translation": "オーバーレイ ID が重複しています：{detail}"
+  },
+  {
+    "index": 10326,
+    "key": "error.message.overlay_missing_payload",
+    "original": "Overlay table entry has no payload: {detail}",
+    "translation": "オーバーレイテーブルの項目にデータファイルがありません：{detail}"
+  },
+  {
+    "index": 10327,
+    "key": "error.message.overlay_removal",
+    "original": "Removing overlays is unsupported",
+    "translation": "オーバーレイの削除には対応していません。"
+  },
+  {
+    "index": 10328,
+    "key": "error.message.fnt_replacement_ids",
+    "original": "Replacement FNT must preserve existing file IDs",
+    "translation": "置き換え後の FNT は既存のファイル ID を維持する必要があります。"
+  },
+  {
+    "index": 10329,
+    "key": "error.message.header_replacement_truncated",
+    "original": "Replacement header is truncated",
+    "translation": "置き換え用ヘッダーのデータが途中で切れています。"
+  },
+  {
+    "index": 10330,
+    "key": "error.message.header_replacement_size",
+    "original": "Invalid replacement header size",
+    "translation": "置き換え用ヘッダーのサイズが無効です。"
+  },
+  {
+    "index": 10331,
+    "key": "error.message.header_replacement_dsi",
+    "original": "Replacement header changes or clears the DSi cartridge identity or programs",
+    "translation": "置き換え用ヘッダーが DSi カードの識別情報またはプログラム情報を変更・消去しています。"
+  },
+  {
+    "index": 10332,
+    "key": "error.message.overlay_payload_count",
+    "original": "Overlay table does not match its payloads",
+    "translation": "オーバーレイテーブルとデータファイルの数が一致しません。"
+  },
+  {
+    "index": 10333,
+    "key": "error.message.overlay_replacement_file_id",
+    "original": "Replacement overlay table is missing a file ID",
+    "translation": "置き換え用のオーバーレイテーブルに必要なファイル ID がありません。"
+  },
+  {
+    "index": 10334,
+    "key": "error.message.file_table_index",
+    "original": "File index outside directory table",
+    "translation": "ファイルのインデックスがディレクトリテーブルの範囲外です。"
+  },
+  {
+    "index": 10335,
+    "key": "error.message.fnt_utf8",
+    "original": "FNT name is not UTF-8",
+    "translation": "FNT のファイル名の文字コードが UTF-8 ではありません。"
+  },
+  {
+    "index": 10336,
+    "key": "error.message.fnt_converter",
+    "original": "Cannot initialize FNT name conversion",
+    "translation": "FNT のファイル名の文字コード変換を初期化できません。"
+  },
+  {
+    "index": 10337,
+    "key": "error.message.fnt_converter_close",
+    "original": "Cannot close FNT name converter",
+    "translation": "FNT のファイル名の文字コード変換を終了できません。"
+  },
+  {
+    "index": 10338,
+    "key": "error.message.fnt_shift_jis",
+    "original": "FNT name cannot be represented in Shift_JIS: {detail}",
+    "translation": "FNT のファイル名を Shift_JIS で表現できません：{detail}"
+  },
+  {
+    "index": 10339,
+    "key": "error.message.fnt_name_length",
+    "original": "FNT name must contain 1 to 127 encoded bytes",
+    "translation": "FNT のファイル名はエンコード後に 1～127 バイトである必要があります。"
+  },
+  {
+    "index": 10340,
+    "key": "error.message.nds_directory_tree",
+    "original": "Invalid NDS directory tree or cycle",
+    "translation": "NDS のフォルダー構造が無効か、循環参照があります。"
+  },
+  {
+    "index": 10341,
+    "key": "error.message.nds_directory_depth",
+    "original": "NDS directory nesting exceeds limit",
+    "translation": "NDS のフォルダー階層が上限を超えています。"
+  },
+  {
+    "index": 10342,
+    "key": "error.message.fnt_parent",
+    "original": "Missing FNT parent directory",
+    "translation": "FNT に親フォルダーがありません。"
+  },
+  {
+    "index": 10343,
+    "key": "error.message.fnt_component",
+    "original": "Invalid FNT path component",
+    "translation": "FNT のパスに無効な名前が含まれています。"
+  },
+  {
+    "index": 10344,
+    "key": "error.message.nds_file_id",
+    "original": "NDS file ID outside FAT",
+    "translation": "NDS のファイル ID が FAT の範囲外です。"
+  },
+  {
+    "index": 10345,
+    "key": "error.message.nds_duplicate_file_id",
+    "original": "Duplicate NDS file ID",
+    "translation": "NDS のファイル ID が重複しています。"
+  },
+  {
+    "index": 10346,
+    "key": "error.message.nds_file_range",
+    "original": "NDS file outside ROM: {detail}",
+    "translation": "NDS ファイルのデータが ROM の範囲外です：{detail}"
+  },
+  {
+    "index": 10347,
+    "key": "error.message.nds_directory_seek",
+    "original": "NDS directory seek outside ROM",
+    "translation": "NDS フォルダーの読み取り位置が ROM の範囲外です。"
+  },
+  {
+    "index": 10348,
+    "key": "error.message.nds_directory_open",
+    "original": "Cannot open NDS directory reader",
+    "translation": "NDS フォルダーのリーダーを開けません。"
+  },
+  {
+    "index": 10349,
+    "key": "error.message.nds_directory_read",
+    "original": "Cannot read NDS directory",
+    "translation": "NDS のフォルダーを読み取れません。"
+  },
+  {
+    "index": 10350,
+    "key": "error.message.nds_directory_close",
+    "original": "Cannot close NDS directory reader",
+    "translation": "NDS フォルダーのリーダーを閉じられません。"
+  },
+  {
+    "index": 10351,
+    "key": "error.message.nds_table_range",
+    "original": "NDS table read outside FNT or FAT",
+    "translation": "NDS テーブルの読み取り位置が FNT または FAT の範囲外です。"
+  },
+  {
+    "index": 10352,
+    "key": "error.message.nds_table_truncated",
+    "original": "NDS table is truncated",
+    "translation": "NDS テーブルのデータが途中で切れています。"
+  },
+  {
+    "index": 10353,
+    "key": "error.message.fnt_directory_count",
+    "original": "Invalid FNT directory count",
+    "translation": "FNT のフォルダー数が無効です。"
+  },
+  {
+    "index": 10354,
+    "key": "error.message.fnt_directory_id",
+    "original": "FNT directory ID outside table",
+    "translation": "FNT のフォルダー ID がテーブルの範囲外です。"
+  },
+  {
+    "index": 10355,
+    "key": "error.message.fnt_directory_names",
+    "original": "FNT directory names overlap or exceed table",
+    "translation": "FNT のフォルダー名が重複する領域にあるか、テーブルの範囲外です。"
+  },
+  {
+    "index": 10356,
+    "key": "error.message.fnt_directory_name_empty",
+    "original": "Empty FNT directory name",
+    "translation": "FNT のフォルダー名が空です。"
+  },
+  {
+    "index": 10357,
+    "key": "error.message.nds_directory_path_length",
+    "original": "NDS directory path exceeds parser limit",
+    "translation": "NDS のフォルダーパスが解析可能な長さを超えています。"
+  },
+  {
+    "index": 10358,
+    "key": "error.message.nds_name_nul",
+    "original": "NDS name contains NUL",
+    "translation": "NDS の名前に NUL 文字が含まれています。"
+  },
+  {
+    "index": 10359,
+    "key": "error.message.nds_fat_size",
+    "original": "Invalid NDS FAT size",
+    "translation": "NDS のファイル割り当てテーブルのサイズが無効です。"
+  },
+  {
+    "index": 10360,
+    "key": "error.message.rom_duplicate_path",
+    "original": "Duplicate ROM path: {detail}",
+    "translation": "ROM に重複するパスがあります：{detail}"
+  },
+  {
+    "index": 10361,
+    "key": "error.message.overlay_new_entry",
+    "original": "New overlay is missing its table entry: {detail}",
+    "translation": "新しいオーバーレイに対応するテーブル項目がありません：{detail}"
+  },
+  {
+    "index": 10362,
+    "key": "error.message.fnt_write",
+    "original": "Cannot write NDS file name table",
+    "translation": "NDS のファイル名テーブルを書き込めません。"
+  },
+  {
+    "index": 10401,
+    "key": "error.message.blz_output_order",
+    "original": "Nonsequential BLZ output",
+    "translation": "BLZ データの出力順序が不正です。"
+  },
+  {
+    "index": 10402,
+    "key": "error.message.arm9_truncated",
+    "original": "ARM9 data is truncated",
+    "translation": "ARM9 のデータが途中で切れています。"
+  },
+  {
+    "index": 10403,
+    "key": "error.message.blz_footer",
+    "original": "BLZ footer is truncated",
+    "translation": "BLZ のフッターが途中で切れています。"
+  },
+  {
+    "index": 10404,
+    "key": "error.message.blz_size",
+    "original": "BLZ output exceeds size limit",
+    "translation": "BLZ の展開後のサイズが上限を超えています。"
+  },
+  {
+    "index": 10405,
+    "key": "error.message.blz_decompress",
+    "original": "Cannot decompress ARM9 BLZ data",
+    "translation": "ARM9 の BLZ データを展開できません。"
+  },
+  {
+    "index": 10406,
+    "key": "error.message.arm9_end_pointer",
+    "original": "Invalid ARM9 end pointer",
+    "translation": "ARM9 の終端ポインターが無効です。"
+  },
+  {
+    "index": 10407,
+    "key": "error.message.blz_compress",
+    "original": "Cannot compress ARM9 BLZ data",
+    "translation": "ARM9 の BLZ データを圧縮できません。"
+  },
+  {
+    "index": 10408,
+    "key": "error.message.arm9_trailing_size",
+    "original": "Invalid ARM9 trailing size",
+    "translation": "ARM9 の末尾データのサイズが無効です。"
+  },
+  {
+    "index": 10501,
+    "key": "error.message.settings_format",
+    "original": "Invalid settings.json",
+    "translation": "settings.json 設定ファイルの形式が無効です。"
+  },
+  {
+    "index": 10502,
+    "key": "error.message.settings_patch_selection",
+    "original": "Invalid game patch selection",
+    "translation": "ゲームのパッチ選択設定が無効です。"
+  },
+  {
+    "index": 10503,
+    "key": "error.message.settings_patch_filename",
+    "original": "Invalid selected patch filename",
+    "translation": "選択したパッチのファイル名が無効です。"
+  },
+  {
+    "index": 10504,
+    "key": "error.message.settings_ap",
+    "original": "Invalid game anti-piracy setting",
+    "translation": "ゲームの AP パッチ設定が無効です。"
+  },
+  {
+    "index": 10505,
+    "key": "error.message.settings_md5",
+    "original": "Invalid game ROM MD5 setting",
+    "translation": "ゲームの ROM MD5 照合設定が無効です。"
+  },
+  {
+    "index": 10506,
+    "key": "error.message.settings_file_limit",
+    "original": "Invalid game file limit setting",
+    "translation": "ゲームのファイル数制限設定が無効です。"
+  },
+  {
+    "index": 10507,
+    "key": "error.message.settings_display",
+    "original": "Invalid game display update setting",
+    "translation": "ゲームの読み取り中の画面更新設定が無効です。"
+  },
+  {
+    "index": 10508,
+    "key": "error.message.settings_cheat_selection",
+    "original": "Invalid game cheat selection",
+    "translation": "ゲームのチート選択設定が無効です。"
+  },
+  {
+    "index": 10509,
+    "key": "error.message.settings_cheat_identity",
+    "original": "Invalid cheat game identity",
+    "translation": "チートのゲーム識別情報が無効です。"
+  },
+  {
+    "index": 10510,
+    "key": "error.message.settings_cheat_list",
+    "original": "Invalid enabled cheat list",
+    "translation": "有効なチートの一覧が無効です。"
+  },
+  {
+    "index": 10511,
+    "key": "error.message.settings_cheat",
+    "original": "Invalid selected cheat",
+    "translation": "選択したチートが無効です。"
+  },
+  {
+    "index": 10512,
+    "key": "error.message.settings_allocate",
+    "original": "Cannot allocate settings",
+    "translation": "設定の保存に必要なメモリを確保できません。"
+  },
+  {
+    "index": 10513,
+    "key": "error.message.settings_serialize",
+    "original": "Cannot serialize settings",
+    "translation": "設定ファイルの内容を生成できません。"
+  },
+  {
+    "index": 10514,
+    "key": "error.message.settings_replace",
+    "original": "Cannot replace settings.json",
+    "translation": "settings.json 設定ファイルを置き換えられません。"
+  },
+  {
+    "index": 10515,
+    "key": "error.message.settings_publish",
+    "original": "Cannot publish settings.json",
+    "translation": "settings.json 設定ファイルを保存できません。"
+  },
+  {
+    "index": 10516,
+    "key": "error.message.settings_language",
+    "original": "Unsupported interface language in settings.json",
+    "translation": "settings.json に未対応の表示言語が指定されています。"
+  },
+  {
+    "index": 10517,
+    "key": "error.message.rom_directory_open",
+    "original": "Cannot open ROM directory",
+    "translation": "ROM のフォルダーを開けません。"
+  },
+  {
+    "index": 10518,
+    "key": "error.message.rom_file_inspect",
+    "original": "Cannot inspect ROM file: {detail}",
+    "translation": "ROM ファイルの情報を取得できません：{detail}"
+  },
+  {
+    "index": 10519,
+    "key": "error.message.rom_directory_close",
+    "original": "Cannot close ROM directory",
+    "translation": "ROM のフォルダーを閉じられません。"
+  },
+  {
+    "index": 10520,
+    "key": "error.message.cheat_list_read",
+    "original": "Cannot read the game's cheat list",
+    "translation": "このゲームのチート一覧を読み取れません。"
+  },
+  {
+    "index": 10521,
+    "key": "error.message.cheat_clear",
+    "original": "Cannot clear previous cheat codes",
+    "translation": "以前のチートコードを削除できません。"
+  },
+  {
+    "index": 10601,
+    "key": "error.message.hmac_initialize",
+    "original": "Cannot initialize TWL HMAC",
+    "translation": "TWL HMAC の計算を初期化できません。"
+  },
+  {
+    "index": 10602,
+    "key": "error.message.hmac_reset",
+    "original": "Cannot reset TWL HMAC",
+    "translation": "TWL HMAC の計算をリセットできません。"
+  },
+  {
+    "index": 10603,
+    "key": "error.message.hmac_update",
+    "original": "Cannot update TWL HMAC",
+    "translation": "TWL HMAC を更新できません。"
+  },
+  {
+    "index": 10604,
+    "key": "error.message.hmac_finish",
+    "original": "Cannot finish TWL HMAC",
+    "translation": "TWL HMAC の計算を完了できません。"
+  },
+  {
+    "index": 10605,
+    "key": "error.message.modcrypt_range",
+    "original": "Modcrypt range outside DSi program",
+    "translation": "Modcrypt の暗号化範囲が DSi プログラムの範囲外です。"
+  },
+  {
+    "index": 10606,
+    "key": "error.message.modcrypt_initialize",
+    "original": "Cannot initialize modcrypt",
+    "translation": "Modcrypt の暗号化を初期化できません。"
+  },
+  {
+    "index": 10607,
+    "key": "error.message.modcrypt_apply",
+    "original": "Cannot apply modcrypt",
+    "translation": "Modcrypt の暗号化データを処理できません。"
+  },
+  {
+    "index": 10608,
+    "key": "error.message.twl_section_range",
+    "original": "TWL section outside ROM",
+    "translation": "TWL セクションが ROM の範囲外です。"
+  },
+  {
+    "index": 10609,
+    "key": "error.message.twl_digest_geometry",
+    "original": "Invalid TWL digest geometry",
+    "translation": "TWL ハッシュの領域設定が無効です。"
+  },
+  {
+    "index": 10610,
+    "key": "error.message.twl_digest_size",
+    "original": "Invalid TWL digest region size",
+    "translation": "TWL ハッシュ領域のサイズが無効です。"
+  },
+  {
+    "index": 10611,
+    "key": "error.message.twl_digest_table",
+    "original": "TWL digest tables are too small",
+    "translation": "TWL ハッシュテーブルの容量が不足しています。"
+  },
+  {
+    "index": 10612,
+    "key": "error.message.dsi_sections_overlap",
+    "original": "DSi sections overlap",
+    "translation": "DSi セクションが重なっています。"
+  },
+  {
+    "index": 10613,
+    "key": "error.message.dsi_section_order",
+    "original": "DSi section precedes NTR output",
+    "translation": "DSi セクションが NTR 出力データの末尾より前にあります。"
+  },
+  {
+    "index": 10614,
+    "key": "error.message.dsi_digest_read_range",
+    "original": "Read outside DSi digest input",
+    "translation": "読み取り位置が DSi ハッシュの入力範囲外です。"
+  },
+  {
+    "index": 10615,
+    "key": "error.message.dsi_output_size",
+    "original": "DSi output exceeds size limit",
+    "translation": "DSi 出力データがサイズの上限を超えています。"
+  },
+  {
+    "index": 10616,
+    "key": "error.message.dsi_padding_range",
+    "original": "DSi padding outside ROM",
+    "translation": "DSi のパディング領域が ROM の範囲外です。"
+  },
+  {
+    "index": 10617,
+    "key": "error.message.dsi_replacement_range",
+    "original": "DSi replacement outside ROM",
+    "translation": "DSi の置き換えデータが ROM の範囲外です。"
+  },
+  {
+    "index": 10618,
+    "key": "error.message.dsi_enhanced_required",
+    "original": "Complete DSi processing requires a DSi-enhanced cartridge",
+    "translation": "完全な DSi 処理には DSi 対応カードが必要です。"
+  },
+  {
+    "index": 10619,
+    "key": "error.message.dsi_load_address",
+    "original": "Missing DSi program load address",
+    "translation": "DSi プログラムの読み込み先アドレスがありません。"
+  },
+  {
+    "index": 10620,
+    "key": "error.message.dsi_digest_geometry",
+    "original": "Invalid DSi digest geometry",
+    "translation": "DSi ハッシュの領域設定が無効です。"
+  },
+  {
+    "index": 10621,
+    "key": "error.message.dsi_digest_regions",
+    "original": "Incomplete DSi digest regions",
+    "translation": "DSi ハッシュ領域が不完全です。"
+  },
+  {
+    "index": 10622,
+    "key": "error.message.dsi_digest_tables",
+    "original": "Incomplete or invalid DSi digest tables",
+    "translation": "DSi ハッシュテーブルが不完全か無効です。"
+  },
+  {
+    "index": 10623,
+    "key": "error.message.dsi_digest_range",
+    "original": "DSi digest region outside ROM",
+    "translation": "DSi ハッシュ領域が ROM の範囲外です。"
+  },
+  {
+    "index": 10624,
+    "key": "error.message.dsi_digest_overlap",
+    "original": "DSi digest regions overlap",
+    "translation": "DSi ハッシュ領域が重なっています。"
+  },
+  {
+    "index": 10625,
+    "key": "error.message.dsi_rom_offset",
+    "original": "Missing DSi program ROM offset",
+    "translation": "DSi プログラムの ROM 内オフセットがありません。"
+  },
+  {
+    "index": 10626,
+    "key": "error.message.dsi_program_range",
+    "original": "DSi program outside ROM",
+    "translation": "DSi プログラムが ROM の範囲外です。"
+  },
+  {
+    "index": 10627,
+    "key": "error.message.dsi_program_overlap",
+    "original": "DSi program regions overlap",
+    "translation": "DSi プログラムの領域が重なっています。"
+  },
+  {
+    "index": 10628,
+    "key": "error.message.modcrypt_region",
+    "original": "Invalid Modcrypt region",
+    "translation": "Modcrypt の暗号化領域が無効です。"
+  },
+  {
+    "index": 10629,
+    "key": "error.message.modcrypt_program_conflict",
+    "original": "Modcrypt region conflicts with program ranges",
+    "translation": "Modcrypt の暗号化領域がプログラム範囲と競合しています。"
+  },
+  {
+    "index": 10630,
+    "key": "error.message.modcrypt_program_unsupported",
+    "original": "Modcrypt region targets an unsupported program range",
+    "translation": "Modcrypt の暗号化領域が未対応のプログラム範囲を指しています。"
+  },
+  {
+    "index": 10631,
+    "key": "error.message.modcrypt_ambiguous",
+    "original": "Cannot determine Modcrypt state uniquely",
+    "translation": "Modcrypt の暗号化状態を一意に特定できません。"
+  },
+  {
+    "index": 10632,
+    "key": "error.message.modcrypt_state",
+    "original": "Cannot determine Modcrypt state",
+    "translation": "Modcrypt の暗号化状態を特定できません。"
+  },
+  {
+    "index": 10633,
+    "key": "error.message.signed_overlay_count",
+    "original": "Changing signed overlay count requires an ARM9 replacement",
+    "translation": "署名付きオーバーレイの数を変更するには ARM9 の置き換えが必要です。"
+  },
+  {
+    "index": 10634,
+    "key": "error.message.overlay_hmac_location",
+    "original": "ARM9 overlay HMAC table cannot be uniquely located",
+    "translation": "ARM9 オーバーレイの HMAC テーブルの位置を一意に特定できません。"
+  },
+  {
+    "index": 10635,
+    "key": "error.message.arm9_decompressed_missing",
+    "original": "Missing decompressed ARM9 data",
+    "translation": "展開済みの ARM9 データがありません。"
+  },
+  {
+    "index": 10636,
+    "key": "error.message.dsi_declared_size",
+    "original": "DSi declared size exceeds ROM",
+    "translation": "DSi の宣言サイズが ROM の実際のサイズを超えています。"
+  },
+  {
+    "index": 10637,
+    "key": "error.message.twl_input_overlap",
+    "original": "TWL input regions overlap",
+    "translation": "TWL の入力領域が重なっています。"
+  },
+  {
+    "index": 10638,
+    "key": "error.message.twl_unrecognized_bytes",
+    "original": "TWL contains unrecognized bytes whose relocation is unsupported",
+    "translation": "TWL に識別できないデータがあり、再配置できません。"
+  },
+  {
+    "index": 10639,
+    "key": "error.message.twl_unrecognized_tail",
+    "original": "TWL contains unrecognized trailing data whose relocation is unsupported",
+    "translation": "TWL の末尾に識別できないデータがあり、再配置できません。"
+  },
+  {
+    "index": 10640,
+    "key": "error.message.dsi_capacity",
+    "original": "Invalid DSi cartridge capacity",
+    "translation": "DSi カードの容量が無効です。"
+  },
+  {
+    "index": 10641,
+    "key": "error.message.dsi_output_overlap",
+    "original": "DSi output sections overlap",
+    "translation": "DSi の出力セクションが重なっています。"
+  },
+  {
+    "index": 10642,
+    "key": "error.message.dsi_digest_program_overlap",
+    "original": "DSi digest programs overlap",
+    "translation": "DSi ハッシュ計算でのプログラム範囲が重なっています。"
+  },
+  {
+    "index": 10643,
+    "key": "error.message.dsi_block_digest_size",
+    "original": "DSi block digest size mismatch",
+    "translation": "DSi ブロックハッシュテーブルのサイズが一致しません。"
+  },
+  {
+    "index": 10644,
+    "key": "error.message.modcrypt_replacement_range",
+    "original": "Modcrypt region exceeds program after replacement",
+    "translation": "置き換え後の Modcrypt 暗号化領域がプログラムの範囲外です。"
+  },
+  {
+    "index": 10645,
+    "key": "error.message.dsi_cartridge_region",
+    "original": "Invalid DSi cartridge region",
+    "translation": "DSi カードの領域が無効です。"
+  },
+  {
+    "index": 10701,
+    "key": "error.message.report_open",
+    "original": "Cannot open environment report",
+    "translation": "環境レポートのファイルを開けません。"
+  },
+  {
+    "index": 10702,
+    "key": "error.message.report_close",
+    "original": "Cannot close environment report",
+    "translation": "環境レポートのファイルを閉じられません。"
+  },
+  {
+    "index": 10703,
+    "key": "error.message.report_write",
+    "original": "Cannot write environment report",
+    "translation": "環境レポートを書き込めません。"
+  },
+  {
+    "index": 10704,
+    "key": "error.message.report_flush",
+    "original": "Cannot flush environment report",
+    "translation": "環境レポートの書き込みバッファをフラッシュできません。"
+  },
+  {
+    "index": 10705,
+    "key": "error.message.report_sync",
+    "original": "Cannot sync environment report",
+    "translation": "環境レポートをメモリーカードに同期できません。"
+  },
+  {
+    "index": 10706,
+    "key": "error.message.sd_interface",
+    "original": "Cannot locate SD filesystem interface",
+    "translation": "SD カードのファイルシステムインターフェースが見つかりません。"
+  },
+  {
+    "index": 10707,
+    "key": "error.message.sd_capacity",
+    "original": "Cannot query SD filesystem capacity",
+    "translation": "SD カードのファイルシステム容量を取得できません。"
+  },
+  {
+    "index": 10708,
+    "key": "error.message.report_position",
+    "original": "Cannot locate environment report data",
+    "translation": "環境レポートのデータ位置を取得できません。"
+  },
+  {
+    "index": 10709,
+    "key": "error.message.report_seek",
+    "original": "Cannot seek environment report sample",
+    "translation": "環境レポートのサンプルの読み取り位置を移動できません。"
+  },
+  {
+    "index": 10710,
+    "key": "error.message.report_read",
+    "original": "Cannot read environment report sample",
+    "translation": "環境レポートのサンプルを読み取れません。"
+  },
+  {
+    "index": 10711,
+    "key": "error.message.report_restore",
+    "original": "Cannot restore environment report position",
+    "translation": "環境レポートの読み書き位置を復元できません。"
+  },
+  {
+    "index": 10712,
+    "key": "error.message.probe_directory_remove",
+    "original": "Environment probe cannot remove directory {detail}",
+    "translation": "環境診断でフォルダーを削除できません：{detail}"
+  },
+  {
+    "index": 10713,
+    "key": "error.message.probe_directory_create",
+    "original": "Environment probe cannot create directory {detail}",
+    "translation": "環境診断でフォルダーを作成できません：{detail}"
+  },
+  {
+    "index": 10714,
+    "key": "error.message.probe_file_create",
+    "original": "Environment probe cannot create sample file",
+    "translation": "環境診断でサンプルファイルを作成できません。"
+  },
+  {
+    "index": 10715,
+    "key": "error.message.probe_file_write",
+    "original": "Environment probe cannot write sample file",
+    "translation": "環境診断でサンプルファイルを書き込めません。"
+  },
+  {
+    "index": 10716,
+    "key": "error.message.probe_file_flush",
+    "original": "Environment probe cannot flush sample file",
+    "translation": "環境診断でサンプルファイルの書き込みバッファをフラッシュできません。"
+  },
+  {
+    "index": 10717,
+    "key": "error.message.probe_file_sync",
+    "original": "Environment probe cannot sync sample file",
+    "translation": "環境診断でサンプルファイルをメモリーカードに同期できません。"
+  },
+  {
+    "index": 10718,
+    "key": "error.message.probe_file_close",
+    "original": "Environment probe cannot close sample file",
+    "translation": "環境診断でサンプルファイルを閉じられません。"
+  },
+  {
+    "index": 10719,
+    "key": "error.message.probe_file_size",
+    "original": "Environment probe sample size mismatch",
+    "translation": "環境診断のサンプルファイルのサイズが一致しません。"
+  },
+  {
+    "index": 10720,
+    "key": "error.message.probe_file_reopen",
+    "original": "Environment probe cannot reopen sample file",
+    "translation": "環境診断でサンプルファイルを開き直せません。"
+  },
+  {
+    "index": 10721,
+    "key": "error.message.probe_file_seek",
+    "original": "Environment probe cannot seek sample file",
+    "translation": "環境診断でサンプルファイルの読み取り位置を移動できません。"
+  },
+  {
+    "index": 10722,
+    "key": "error.message.probe_file_position",
+    "original": "Environment probe file position mismatch",
+    "translation": "環境診断のサンプルファイルの読み取り位置が一致しません。"
+  },
+  {
+    "index": 10723,
+    "key": "error.message.probe_file_rewind",
+    "original": "Environment probe cannot rewind sample file",
+    "translation": "環境診断でサンプルファイルの読み取り位置を先頭に戻せません。"
+  },
+  {
+    "index": 10724,
+    "key": "error.message.probe_file_data",
+    "original": "Environment probe sample bytes differ",
+    "translation": "環境診断のサンプルで読み取った内容と書き込んだ内容が一致しません。"
+  },
+  {
+    "index": 10725,
+    "key": "error.message.probe_reader_close",
+    "original": "Environment probe cannot close sample reader",
+    "translation": "環境診断でサンプルファイルのリーダーを閉じられません。"
+  },
+  {
+    "index": 10726,
+    "key": "error.message.probe_callback_open",
+    "original": "Environment probe cannot open callback reader",
+    "translation": "環境診断でコールバックリーダーを開けません。"
+  },
+  {
+    "index": 10727,
+    "key": "error.message.probe_callback_seek",
+    "original": "Environment probe callback seek mismatch",
+    "translation": "環境診断のコールバックリーダーの読み取り位置が一致しません。"
+  },
+  {
+    "index": 10728,
+    "key": "error.message.probe_callback_data",
+    "original": "Environment probe callback bytes differ",
+    "translation": "環境診断のコールバックリーダーが返したデータが一致しません。"
+  },
+  {
+    "index": 10729,
+    "key": "error.message.probe_callback_close",
+    "original": "Environment probe cannot close callback reader",
+    "translation": "環境診断でコールバックリーダーを閉じられません。"
+  },
+  {
+    "index": 10730,
+    "key": "error.message.probe_file_rename",
+    "original": "Environment probe cannot rename sample file",
+    "translation": "環境診断でサンプルファイルの名前を変更できません。"
+  },
+  {
+    "index": 10731,
+    "key": "error.message.probe_directory_open",
+    "original": "Environment probe cannot open sample directory",
+    "translation": "環境診断でサンプルフォルダーを開けません。"
+  },
+  {
+    "index": 10732,
+    "key": "error.message.probe_directory_read",
+    "original": "Environment probe cannot read sample directory",
+    "translation": "環境診断でサンプルフォルダーを読み取れません。"
+  },
+  {
+    "index": 10733,
+    "key": "error.message.probe_directory_entry",
+    "original": "Environment probe directory entry is missing",
+    "translation": "環境診断でサンプルフォルダー内のファイル項目が見つかりません。"
+  },
+  {
+    "index": 10734,
+    "key": "error.message.probe_directory_close",
+    "original": "Environment probe cannot close sample directory",
+    "translation": "環境診断でサンプルフォルダーを閉じられません。"
+  },
+  {
+    "index": 10735,
+    "key": "error.message.probe_file_delete",
+    "original": "Environment probe cannot delete sample file",
+    "translation": "環境診断でサンプルファイルを削除できません。"
+  },
+  {
+    "index": 10736,
+    "key": "error.message.probe_directory_rename",
+    "original": "Environment probe cannot rename sample directory",
+    "translation": "環境診断でサンプルフォルダーの名前を変更できません。"
+  },
+  {
+    "index": 10737,
+    "key": "error.message.log_write",
+    "original": "Cannot write preparation log",
+    "translation": "パッチ準備ログを書き込めません。"
+  },
+  {
+    "index": 10738,
+    "key": "error.message.log_flush",
+    "original": "Cannot flush preparation log",
+    "translation": "パッチ準備ログの書き込みバッファをフラッシュできません。"
+  },
+  {
+    "index": 10739,
+    "key": "error.message.log_open",
+    "original": "Cannot open preparation log",
+    "translation": "パッチ準備ログを開けません。"
+  },
+  {
+    "index": 10740,
+    "key": "error.message.log_sync",
+    "original": "Cannot sync preparation log",
+    "translation": "パッチ準備ログをメモリーカードに同期できません。"
+  },
+  {
+    "index": 10741,
+    "key": "error.message.log_close",
+    "original": "Cannot close preparation log",
+    "translation": "パッチ準備ログを閉じられません。"
+  },
+  {
+    "index": 10742,
+    "key": "error.message.log_error_sync",
+    "original": "Cannot sync preparation error log",
+    "translation": "パッチ準備のエラーログをメモリーカードに同期できません。"
+  },
+  {
+    "index": 10801,
+    "key": "error.message.app_sd_location",
+    "original": "Start this app from the console SD card.",
+    "translation": "本体の SD カードからアプリを起動してください。"
+  },
+  {
+    "index": 10802,
+    "key": "error.message.app_path_unknown",
+    "original": "Cannot determine the app path.",
+    "translation": "アプリのパスを特定できません。"
+  },
+  {
+    "index": 10803,
+    "key": "error.message.app_directory_read",
+    "original": "Cannot read app directory: {detail}",
+    "translation": "アプリのフォルダーを読み取れません：{detail}"
+  },
+  {
+    "index": 10804,
+    "key": "error.message.app_path_inspect",
+    "original": "Cannot inspect app path: {detail}",
+    "translation": "アプリのパス情報を取得できません：{detail}"
+  },
+  {
+    "index": 10805,
+    "key": "error.message.app_directory_close",
+    "original": "Cannot close app directory: {detail}",
+    "translation": "アプリのフォルダーを閉じられません：{detail}"
+  },
+  {
+    "index": 10806,
+    "key": "error.message.app_not_found",
+    "original": "Cannot find the running app on the storage card.",
+    "translation": "メモリーカード内に実行中のアプリが見つかりません。"
+  },
+  {
+    "index": 10807,
+    "key": "error.message.unlaunch_path_length",
+    "original": "App path is too long for Unlaunch.",
+    "translation": "アプリのパスが Unlaunch の長さ制限を超えています。"
+  },
+  {
+    "index": 10808,
+    "key": "error.message.slot2_mode",
+    "original": "Launch this build in DS mode from a Slot-2 flashcard.",
+    "translation": "このバージョンは Slot-2 マジコンから DS モードで起動してください。"
+  },
+  {
+    "index": 10809,
+    "key": "error.message.slot2_storage",
+    "original": "Unable to access Slot-2 storage.",
+    "translation": "Slot-2 のストレージにアクセスできません。"
+  },
+  {
+    "index": 10810,
+    "key": "error.message.app_resources",
+    "original": "Cannot open app resources.",
+    "translation": "アプリのリソースを開けません。"
+  },
+  {
+    "index": 10811,
+    "key": "error.message.dsi_mode_required",
+    "original": "Launch in DSi mode on a DSi or 3DS.",
+    "translation": "DSi または 3DS で DSi モードで起動してください。"
+  },
+  {
+    "index": 10812,
+    "key": "error.message.sd_access",
+    "original": "Unable to access the SD card.",
+    "translation": "SD カードにアクセスできません。"
+  },
+  {
+    "index": 10813,
+    "key": "error.message.startup_screen",
+    "original": "Invalid embedded startup screen",
+    "translation": "内蔵の起動画面データが無効です。"
+  },
+  {
+    "index": 10814,
+    "key": "error.message.language_file",
+    "original": "Invalid language file: {detail}",
+    "translation": "言語ファイルが無効です：{detail}"
+  },
+  {
+    "index": 10815,
+    "key": "error.message.language_field",
+    "original": "Missing language field: {detail}",
+    "translation": "言語ファイルに項目がありません：{detail}"
+  },
+  {
+    "index": 10816,
+    "key": "error.message.language_empty",
+    "original": "No embedded interface languages",
+    "translation": "内蔵の表示言語がありません。"
+  },
+  {
+    "index": 10817,
+    "key": "error.message.translation_missing",
+    "original": "Missing translation: {detail}",
+    "translation": "翻訳がありません：{detail}"
+  },
+  {
+    "index": 10818,
+    "key": "error.message.language_missing",
+    "original": "Missing interface language: {detail}",
+    "translation": "表示言語がありません：{detail}"
+  },
+  {
+    "index": 10819,
+    "key": "error.message.trace_create",
+    "original": "Unable to create NP3DTRACE.BIN.",
+    "translation": "診断ファイル NP3DTRACE.BIN を作成できません。"
+  },
+  {
+    "index": 10820,
+    "key": "error.message.trace_allocate",
+    "original": "Unable to allocate NP3DTRACE.BIN.",
+    "translation": "診断ファイル NP3DTRACE.BIN の領域を確保できません。"
+  },
+  {
+    "index": 10821,
+    "key": "error.message.trace_close",
+    "original": "Unable to close NP3DTRACE.BIN.",
+    "translation": "診断ファイル NP3DTRACE.BIN を閉じられません。"
+  },
+  {
+    "index": 10822,
+    "key": "error.message.trace_locate",
+    "original": "Unable to locate NP3DTRACE.BIN.",
+    "translation": "診断ファイル NP3DTRACE.BIN の位置を取得できません。"
+  },
+  {
+    "index": 10823,
+    "key": "error.message.diagnostic_card",
+    "original": "This diagnostic build requires IPGJ-3C60.",
+    "translation": "この診断バージョンには IPGJ-3C60 のカードが必要です。"
+  },
+  {
+    "index": 10901,
+    "key": "error.message.vcdiff_decode",
+    "original": "Cannot decode VCDIFF: {detail}",
+    "translation": "VCDIFF 差分パッチをデコードできません：{detail}"
+  },
+  {
+    "index": 10902,
+    "key": "error.message.vcdiff_instruction_size",
+    "original": "VCDIFF instruction exceeds ROM size limit",
+    "translation": "VCDIFF の命令が ROM サイズの上限を超えています。"
+  },
+  {
+    "index": 10903,
+    "key": "error.message.vcdiff_source_offset",
+    "original": "VCDIFF source offset exceeds ROM size limit",
+    "translation": "VCDIFF の元データのオフセットが ROM サイズの上限を超えています。"
+  },
+  {
+    "index": 10904,
+    "key": "error.message.vcdiff_source_window",
+    "original": "VCDIFF source window exceeds source file",
+    "translation": "VCDIFF の元データウィンドウが元ファイルの範囲外です。"
+  },
+  {
+    "index": 10905,
+    "key": "error.message.vcdiff_target_copy",
+    "original": "VCDIFF target copy references unwritten data",
+    "translation": "VCDIFF の出力側コピーが未書き込みのデータを参照しています。"
+  },
+  {
+    "index": 10906,
+    "key": "error.message.xdelta_initialize",
+    "original": "Cannot initialize xdelta3",
+    "translation": "xdelta3 差分デコーダーを初期化できません。"
+  },
+  {
+    "index": 10907,
+    "key": "error.message.vcdiff_source_configure",
+    "original": "Cannot configure VCDIFF source",
+    "translation": "VCDIFF の元データを設定できません。"
+  },
+  {
+    "index": 10908,
+    "key": "error.message.vcdiff_incomplete",
+    "original": "Incomplete VCDIFF stream",
+    "translation": "VCDIFF パッチデータが不完全です。"
+  },
+  {
+    "index": 10909,
+    "key": "error.message.vcdiff_no_windows",
+    "original": "VCDIFF contains no target windows",
+    "translation": "VCDIFF パッチに出力ウィンドウがありません。"
+  },
+  {
+    "index": 10910,
+    "key": "error.message.decoder_budget",
+    "original": "Decoder memory budget exceeded",
+    "translation": "デコーダーのメモリ使用量が上限を超えています。"
+  },
+  {
+    "index": 10911,
+    "key": "error.message.decoder_invalid_stream",
+    "original": "invalid stream",
+    "translation": "パッチのデータストリームが無効です。"
+  },
+  {
+    "index": 10912,
+    "key": "error.message.decoder_input_required",
+    "original": "further input required",
+    "translation": "パッチデータが不足しており、追加の入力が必要です。"
+  },
+  {
+    "index": 10913,
+    "key": "error.message.decoder_target_unsupported",
+    "original": "VCD_TARGET not implemented",
+    "translation": "VCD_TARGET 命令には対応していません。"
+  },
+  {
+    "index": 10914,
+    "key": "error.message.decoder_target_offset",
+    "original": "unsupported VCD_TARGET offset",
+    "translation": "この VCD_TARGET オフセットには対応していません。"
+  },
+  {
+    "index": 10915,
+    "key": "error.message.decoder_address_size",
+    "original": "address too large",
+    "translation": "パッチ内のアドレスが大きすぎます。"
+  },
+  {
+    "index": 10916,
+    "key": "error.message.decoder_data_size",
+    "original": "size too large",
+    "translation": "パッチ内のデータ長が大きすぎます。"
+  },
+  {
+    "index": 10917,
+    "key": "error.message.decoder_instruction_underflow",
+    "original": "instruction underflow",
+    "translation": "パッチの命令データが不足しています。"
+  },
+  {
+    "index": 10918,
+    "key": "error.message.decoder_overflow",
+    "original": "overflow while decoding",
+    "translation": "パッチのデコード中にオーバーフローが発生しました。"
+  },
+  {
+    "index": 10919,
+    "key": "error.message.decoder_data_underflow",
+    "original": "data underflow",
+    "translation": "パッチのデータ領域が不足しています。"
+  },
+  {
+    "index": 10920,
+    "key": "error.message.decoder_source_seek",
+    "original": "non-seekable source in decode",
+    "translation": "デコード中に元データの読み取り位置を移動できません。"
+  },
+  {
+    "index": 10921,
+    "key": "error.message.decoder_source_short",
+    "original": "source file too short",
+    "translation": "元ファイルが短すぎるため、パッチを適用できません。"
+  },
+  {
+    "index": 10922,
+    "key": "error.message.decoder_section_size",
+    "original": "decoder section size overflow",
+    "translation": "パッチのセクションサイズがデコーダーの範囲を超えています。"
+  },
+  {
+    "index": 10923,
+    "key": "error.message.decoder_internal",
+    "original": "internal error",
+    "translation": "差分デコーダーの内部エラーです。"
+  },
+  {
+    "index": 10924,
+    "key": "error.message.decoder_window_length",
+    "original": "wrong window length",
+    "translation": "パッチのウィンドウ長が不正です。"
+  },
+  {
+    "index": 10925,
+    "key": "error.message.decoder_extra_data",
+    "original": "extra data section",
+    "translation": "パッチに余分なデータセクションがあります。"
+  },
+  {
+    "index": 10926,
+    "key": "error.message.decoder_extra_address",
+    "original": "extra address section",
+    "translation": "パッチに余分なアドレスセクションがあります。"
+  },
+  {
+    "index": 10927,
+    "key": "error.message.decoder_target_checksum",
+    "original": "target window checksum mismatch: the supplied source likely does not match the one used to create this patch",
+    "translation": "出力データのチェックサムが一致しません。元ファイルがパッチ作成時のものと異なる可能性があります。"
+  },
+  {
+    "index": 10928,
+    "key": "error.message.decoder_mode_transition",
+    "original": "encoder/decoder transition",
+    "translation": "エンコーダーとデコーダーの状態切り替えが不正です。"
+  },
+  {
+    "index": 10929,
+    "key": "error.message.decoder_not_vcdiff",
+    "original": "not a VCDIFF input",
+    "translation": "入力ファイルが VCDIFF 形式ではありません。"
+  },
+  {
+    "index": 10930,
+    "key": "error.message.decoder_version",
+    "original": "VCDIFF input version > 0 is not supported",
+    "translation": "バージョン 0 を超える VCDIFF パッチには対応していません。"
+  },
+  {
+    "index": 10931,
+    "key": "error.message.decoder_header_flags",
+    "original": "unrecognized header indicator bits set",
+    "translation": "パッチのヘッダーに認識できないフラグがあります。"
+  },
+  {
+    "index": 10932,
+    "key": "error.message.decoder_secondary_id",
+    "original": "unknown secondary compressor ID",
+    "translation": "パッチが認識できない二次圧縮方式を使用しています。"
+  },
+  {
+    "index": 10933,
+    "key": "error.message.decoder_code_table_size",
+    "original": "invalid code table size",
+    "translation": "パッチの命令テーブルのサイズが無効です。"
+  },
+  {
+    "index": 10934,
+    "key": "error.message.decoder_code_table_unsupported",
+    "original": "VCD_CODETABLE support was removed",
+    "translation": "VCD_CODETABLE 命令テーブルには対応していません。"
+  },
+  {
+    "index": 10935,
+    "key": "error.message.decoder_app_header_size",
+    "original": "exceptional appheader size",
+    "translation": "パッチのアプリケーションヘッダーのサイズが異常です。"
+  },
+  {
+    "index": 10936,
+    "key": "error.message.decoder_file_offset",
+    "original": "decoder file offset overflow",
+    "translation": "デコード中にファイルオフセットがオーバーフローしました。"
+  },
+  {
+    "index": 10937,
+    "key": "error.message.decoder_window_flags",
+    "original": "unrecognized window indicator bits set",
+    "translation": "パッチのウィンドウに認識できないフラグがあります。"
+  },
+  {
+    "index": 10938,
+    "key": "error.message.decoder_copy_window_offset",
+    "original": "decoder copy window overflows a file offset",
+    "translation": "コピーウィンドウがファイルオフセットの範囲を超えています。"
+  },
+  {
+    "index": 10939,
+    "key": "error.message.decoder_target_bounds",
+    "original": "VCD_TARGET window out of bounds",
+    "translation": "VCD_TARGET ウィンドウが範囲外です。"
+  },
+  {
+    "index": 10940,
+    "key": "error.message.decoder_target_size",
+    "original": "decoder target window overflows a usize_t",
+    "translation": "出力ウィンドウがデコーダーのサイズ型の範囲を超えています。"
+  },
+  {
+    "index": 10941,
+    "key": "error.message.decoder_window_limit",
+    "original": "hard window size exceeded",
+    "translation": "パッチのウィンドウがサイズの上限を超えています。"
+  },
+  {
+    "index": 10942,
+    "key": "error.message.decoder_delta_flags_unknown",
+    "original": "unrecognized delta indicator bits set",
+    "translation": "差分データに認識できないフラグがあります。"
+  },
+  {
+    "index": 10943,
+    "key": "error.message.decoder_delta_flags_invalid",
+    "original": "invalid delta indicator bits set",
+    "translation": "差分データのフラグが無効です。"
+  },
+  {
+    "index": 10944,
+    "key": "error.message.decoder_encoding_length",
+    "original": "incorrect encoding length (redundent)",
+    "translation": "パッチのエンコード長が不正です。"
+  },
+  {
+    "index": 10945,
+    "key": "error.message.decoder_source_required",
+    "original": "source input required",
+    "translation": "パッチのデコードには元データが必要です。"
+  },
+  {
+    "index": 10946,
+    "key": "error.message.decoder_state",
+    "original": "invalid state",
+    "translation": "差分デコーダーの状態が無効です。"
+  },
+  {
+    "index": 10947,
+    "key": "error.message.decoder_address_underflow",
+    "original": "address underflow",
+    "translation": "パッチのアドレス計算でアンダーフローが発生しました。"
+  },
+  {
+    "index": 10948,
+    "key": "error.message.decoder_memory",
+    "original": "out of memory",
+    "translation": "差分デコーダーのメモリが不足しています。"
+  },
+  {
+    "index": 10949,
+    "key": "error.message.decoder_eof",
+    "original": "eof in decode",
+    "translation": "デコードが完了する前にパッチデータが終了しました。"
+  },
+  {
+    "index": 10950,
+    "key": "error.message.decoder_source_copy_address",
+    "original": "source copy address exceeds window size",
+    "translation": "元データのコピーアドレスがウィンドウの範囲外です。"
+  },
+  {
+    "index": 10951,
+    "key": "error.message.decoder_target_copy_address",
+    "original": "target copy address exceeds window size",
+    "translation": "出力データのコピーアドレスがウィンドウの範囲外です。"
+  },
+  {
+    "index": 10952,
+    "key": "error.message.decoder_copy_address",
+    "original": "copy address exceeds window size",
+    "translation": "コピーアドレスがウィンドウの範囲外です。"
+  },
+  {
+    "index": 10953,
+    "key": "error.message.lzma_preset",
+    "original": "invalid lzma preset",
+    "translation": "LZMA のプリセットが無効です。"
+  },
+  {
+    "index": 10954,
+    "key": "error.message.lzma_initialize",
+    "original": "lzma stream init failed",
+    "translation": "LZMA ストリームの初期化に失敗しました。"
+  },
+  {
+    "index": 10955,
+    "key": "error.message.lzma_memory",
+    "original": "lzma decoder memory allocation failed",
+    "translation": "LZMA デコーダーに必要なメモリを確保できません。"
+  },
+  {
+    "index": 10956,
+    "key": "error.message.lzma_decode",
+    "original": "lzma decoding error",
+    "translation": "LZMA のデコードに失敗しました。"
+  },
+  {
+    "index": 10824,
+    "key": "error.message.startup_open",
+    "original": "Cannot open startup screen.",
+    "translation": "起動画面のファイルを開けません。"
+  },
+  {
+    "index": 10825,
+    "key": "error.message.startup_read",
+    "original": "Cannot read startup screen.",
+    "translation": "起動画面のファイルを読み取れません。"
+  },
+  {
+    "index": 10826,
+    "key": "error.message.startup_close",
+    "original": "Cannot close startup screen.",
+    "translation": "起動画面のファイルを閉じられません。"
+  },
+  {
+    "index": 10827,
+    "key": "error.message.launcher_file",
+    "original": "Cannot open NitroPatcher3DS.nds.",
+    "translation": "NitroPatcher3DS.nds のアプリファイルを開けません。"
+  },
+  {
+    "index": 10828,
+    "key": "error.message.launcher_start",
+    "original": "Cannot start NitroPatcherDS: {detail}",
+    "translation": "NitroPatcherDS を起動できません。戻り値：{detail}"
+  },
+  {
+    "index": 10957,
+    "key": "error.message.decoder_secondary_eof",
+    "original": "secondary decoder end of input",
+    "translation": "二次デコードに必要な入力データが不足しています。"
+  },
+  {
+    "index": 10958,
+    "key": "error.message.decoder_secondary_garbage",
+    "original": "secondary decoder garbage",
+    "translation": "二次デコードのデータに無効な内容があります。"
+  },
+  {
+    "index": 10959,
+    "key": "error.message.decoder_secondary_output_size",
+    "original": "secondary decoder invalid output size",
+    "translation": "二次デコードの出力サイズが無効です。"
+  },
+  {
+    "index": 10960,
+    "key": "error.message.decoder_secondary_unused",
+    "original": "secondary decoder finished with unused input",
+    "translation": "二次デコード後に未使用の入力データが残っています。"
+  },
+  {
+    "index": 10961,
+    "key": "error.message.decoder_secondary_short",
+    "original": "secondary decoder short output",
+    "translation": "二次デコードの出力データが不足しています。"
+  },
+  {
+    "index": 10962,
+    "key": "error.message.decoder_secondary_group",
+    "original": "invalid secondary encoder group number",
+    "translation": "二次圧縮のグループ数が無効です。"
+  },
+  {
+    "index": 10963,
+    "key": "error.message.decoder_secondary_sector",
+    "original": "invalid secondary encoder sector size",
+    "translation": "二次圧縮のセクターサイズが無効です。"
+  },
+  {
+    "index": 10964,
+    "key": "error.message.decoder_secondary_code",
+    "original": "secondary decoder invalid code",
+    "translation": "二次デコードの符号が無効です。"
+  },
+  {
+    "index": 10965,
+    "key": "error.message.decoder_secondary_repeat",
+    "original": "secondary decoder invalid repeat code",
+    "translation": "二次デコードの繰り返し符号が無効です。"
+  },
+  {
+    "index": 10966,
+    "key": "error.message.decoder_secondary_input",
+    "original": "secondary decoder invalid input",
+    "translation": "二次デコードの入力データが無効です。"
+  },
+  {
+    "index": 10967,
+    "key": "error.message.decoder_integer_overflow",
+    "original": "overflow in decode_integer",
+    "translation": "整数のデコード中にオーバーフローが発生しました。"
+  },
+  {
+    "index": 10968,
+    "key": "error.message.decoder_integer_eof",
+    "original": "end-of-input in read_integer",
+    "translation": "整数の読み取り中に入力データが終了しました。"
+  },
+  {
+    "index": 10969,
+    "key": "error.message.decoder_integer_read_overflow",
+    "original": "overflow in read_intger",
+    "translation": "整数の読み取り中にオーバーフローが発生しました。"
+  },
+  {
+    "index": 10970,
+    "key": "error.message.decoder_fgk_unavailable",
+    "original": "unavailable secondary compressor: FGK Adaptive Huffman",
+    "translation": "FGK 適応ハフマン二次圧縮には対応していません。"
+  },
+  {
+    "index": 10971,
+    "key": "error.message.decoder_djw_unavailable",
+    "original": "unavailable secondary compressor: DJW Static Huffman",
+    "translation": "DJW 静的ハフマン二次圧縮には対応していません。"
+  },
+  {
+    "index": 10972,
+    "key": "error.message.decoder_lzma_unavailable",
+    "original": "unavailable secondary compressor: LZMA",
+    "translation": "LZMA 二次圧縮には対応していません。"
+  },
+  {
+    "index": 135,
+    "key": "error.checksum.actual",
+    "original": "Actual: {detail}",
+    "translation": "現在のチェックサム：{detail}"
+  },
+  {
+    "index": 136,
+    "key": "error.checksum.expected",
+    "original": "Expected: {detail}",
+    "translation": "期待するチェックサム：{detail}"
   }
 ]

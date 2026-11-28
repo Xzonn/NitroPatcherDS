@@ -154,4 +154,5 @@ void setLanguage(int index);
 int currentLanguage();
 int languageIndex(const std::string& code);
 const char* progressText(const char* stage);
+std::string errorText(const std::string& message);
 }

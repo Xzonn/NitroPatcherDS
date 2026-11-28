@@ -66,6 +66,7 @@ void dumpEnvironment() {
     np3d::makeDirectory("sd:/nitro-patcher/logs");
     FILE* report = std::fopen("sd:/nitro-patcher/logs/environment.log", "w+b");
     np3d::require(report, "Cannot open environment report");
+    std::unique_ptr<FILE, decltype(&std::fclose)> opened(report, std::fclose);
     environmentRecord(report, "NitroPatcherDS environment report format=1");
     environmentRecord(report, "compiler=%s build=%s %s libnds=%s newlib=%d.%d diagnostic=%d", __VERSION__, __DATE__,
                       __TIME__, _LIBNDS_STRING, __NEWLIB__, __NEWLIB_MINOR__, NP3D_DIAGNOSTIC);
@@ -135,5 +136,5 @@ void dumpEnvironment() {
     np3d::probeFilesystem(report, "sd:/nitro-patcher/logs/environment-work");
     recordMemory(report);
     environmentRecord(report, "environment.report.complete");
-    np3d::require(std::fclose(report) == 0, "Cannot close environment report");
+    np3d::require(std::fclose(opened.release()) == 0, "Cannot close environment report");
 }

@@ -512,7 +512,7 @@ void render() {
         if (state.page == Page::Confirm) {
             softkey(hint("A", Text::Start), 8, 161, 132, Command::Start);
             softkey(hint("B", Text::Back), 148, 161, 108, Command::Back);
-        } else if (!state.fatal)
+        } else
             softkey(hint("B", Text::Back), 8, 161, 132, Command::Back);
         int arrowsY = state.page == Page::Confirm ? 178 : 161;
         softkey("↑", 184, arrowsY, 28, Command::Up);
@@ -641,14 +641,16 @@ void render() {
         softkey(hint("A", Text::IdentifyCard), 8, 161, 132, Command::ReadCard);
         softkey(hint("X", Text::Menu), 8, 178, 132, Command::Menu);
         break;
-    case Page::Error:
-        heading(tr(state.mismatch ? Text::Mismatch : Text::Error));
-        paragraph(1, tr(state.fatal ? Text::FatalBody : state.mismatch ? Text::MismatchBody : Text::ErrorBody), 8, 40);
+    case Page::Error: {
+        heading(std::string(tr(state.mismatch ? Text::Mismatch : Text::Error)) + " " + state.detail.substr(0, 7));
+        auto lines = wrap(una::utf8to16u(state.detail.substr(8)), 240);
+        for (size_t index = 0; index < std::min<size_t>(7, lines.size()); index++)
+            text16(1, lines[index], 8, 34 + index * 16);
         separator();
         softkey(hint("A", Text::Details), 8, 161, 132, Command::Details);
-        if (!state.fatal)
-            softkey(hint("B", Text::Back), 148, 161, 108, Command::Back);
+        softkey(hint("B", Text::Back), 148, 161, 108, Command::Back);
         break;
+    }
     }
     present();
 }
@@ -691,7 +693,7 @@ void command(Command value, int argument = 0) {
          value == Command::UpdateDisplayWhileReading || value == Command::Cheats)) {
         state.fatal = false;
         state.mismatch = false;
-        state.detail = tr(Text::StorageIoError);
+        state.detail = errorText(tr(Text::StorageIoError));
         go(Page::Error);
         return;
     }
@@ -859,7 +861,7 @@ void command(Command value, int argument = 0) {
         go(Page::Details);
         break;
     case Command::Back:
-        if (state.first || state.fatal)
+        if (state.first && !state.fatal)
             break;
         if (state.page == Page::CheatInfo) {
             state.lines.clear();
@@ -882,6 +884,9 @@ void command(Command value, int argument = 0) {
         } else if (state.page == Page::Language) {
             useLanguage(state.languageBefore);
             go(state.languageFrom);
+        } else if (state.page == Page::Error && state.fatal) {
+            state.fatal = false;
+            returnHome();
         } else if (state.page == Page::Roms)
             go(Page::Menu);
         else if (state.page == Page::PatchInfo) {
@@ -924,7 +929,7 @@ void command(Command value, int argument = 0) {
 void showStartup() {
     pixels.resize(2 * 256 * 192);
     auto data = np3d::readResource("ui/startup.bin");
-    np3d::require(data.size() == pixels.size() * sizeof(uint16_t), "Invalid embedded startup screen");
+    np3d::require(data.size() == pixels.size() * sizeof(uint16_t), "[10813] Invalid embedded startup screen");
     std::memcpy(pixels.data(), data.data(), data.size());
     videoSetMode(MODE_5_2D);
     videoSetModeSub(MODE_5_2D);
@@ -980,9 +985,11 @@ bool setGame(np3d::SourcePtr card, const sNDSHeader& header, bool romFile) {
     }
     if (header.bannerOffset) {
         card->read(header.bannerOffset, &state.banner, sizeof(state.banner));
-        if (swiCRC16(0xffff, state.banner.icon, 0x820) != state.banner.crc) {
+        auto actualCrc = swiCRC16(0xffff, state.banner.icon, 0x820);
+        if (actualCrc != state.banner.crc) {
             noCard(true);
-            error("Game Card banner checksum mismatch");
+            error(fmt::format("Game Card banner checksum mismatch\nActual: CRC16 {:04X}\nExpected: CRC16 {:04X}",
+                              actualCrc, state.banner.crc));
             return false;
         }
         std::memcpy(state.titles.data(), state.banner.titles, sizeof(state.banner.titles));
@@ -1103,15 +1110,15 @@ std::string cheatError(np3d::CheatStatus status) {
     case np3d::CheatStatus::Ready:
         return {};
     case np3d::CheatStatus::MissingDatabase:
-        return format(Text::CheatMissing, fmt::arg("path", std::string(Root) + "/cheats/usrcheat.dat"));
+        return errorText(format(Text::CheatMissing, fmt::arg("path", std::string(Root) + "/cheats/usrcheat.dat")));
     case np3d::CheatStatus::NotFound:
-        return tr(Text::CheatNotFound);
+        return errorText(tr(Text::CheatNotFound));
     case np3d::CheatStatus::SelectionChanged:
-        return tr(Text::CheatChanged);
+        return errorText(tr(Text::CheatChanged));
     case np3d::CheatStatus::TooLarge:
-        return tr(Text::CheatTooLarge);
+        return errorText(tr(Text::CheatTooLarge));
     case np3d::CheatStatus::InvalidDatabase:
-        return tr(Text::CheatInvalid);
+        return errorText(tr(Text::CheatInvalid));
     }
     return {};
 }
@@ -1199,7 +1206,7 @@ void repairStorage() {
         static const Text labels[] = {Text::StorageClean,     Text::StorageReady,       Text::StorageDamaged,
                                       Text::StorageAmbiguous, Text::StorageUnsupported, Text::StorageBusy,
                                       Text::StorageMemory,    Text::StorageIoError,     Text::StorageRepaired};
-        std::string detail = tr(labels[int(result.status)]);
+        std::string detail = errorText(tr(labels[int(result.status)]));
         for (unsigned int index = 0; index < result.count; index++) {
             const auto& copy = result.copies[index];
             detail += "\n\n" + format(Text::StorageCopy, fmt::arg("copy", index + 1), fmt::arg("files", copy.files),
@@ -1314,18 +1321,18 @@ bool confirm(const std::string& detail) {
 }
 void error(const std::string& detail, bool mismatch) {
     state.fatal = false;
-    state.detail = detail;
+    state.detail = errorText(detail);
     state.mismatch = mismatch;
     go(Page::Error);
     render();
 }
-[[noreturn]] void fatal(const std::string& detail) {
+void fatal(const std::string& detail) {
     state.fatal = true;
-    state.detail = detail;
+    state.detail = errorText(detail);
     state.mismatch = false;
     go(Page::Error);
     render();
-    while (true) {
+    while (state.fatal) {
         swiWaitForVBlank();
         update();
     }

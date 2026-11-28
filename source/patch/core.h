@@ -19,6 +19,9 @@ constexpr const char* DsModeMd5Error =
     "NDS cannot verify the full ROM MD5 of a DSi-enhanced cartridge. Enable skipping ROM MD5, or prepare a verified cache on a 3DS or DSi.";
 
 using FatalHandler = void (*)(const char*);
+struct FatalError {
+    std::string message;
+};
 void setFatalHandler(FatalHandler handler);
 [[noreturn]] void fail(const std::string& message);
 void require(bool condition, const std::string& message);
