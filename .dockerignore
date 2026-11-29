@@ -2,3 +2,16 @@
 !Dockerfile
 !docker/
 !docker/sources.list
+!vendor/
+!vendor/libnds/
+!vendor/libnds/Makefile
+!vendor/libnds/libnds_license.txt
+!vendor/libnds/icon.bmp
+!vendor/libnds/arm7/
+!vendor/libnds/arm7/Makefile
+!vendor/libnds/arm9/
+!vendor/libnds/arm9/Makefile
+!vendor/libnds/include/
+!vendor/libnds/include/**
+!vendor/libnds/source/
+!vendor/libnds/source/**

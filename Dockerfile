@@ -3,6 +3,9 @@ FROM devkitpro/devkitarm:20241104
 COPY docker/sources.list /etc/apt/sources.list
 RUN apt-get update && apt-get install -y --no-install-recommends gcc g++ libc6-dev liblzma-dev xdelta3
 
+COPY vendor/libnds /tmp/libnds
+RUN make -C /tmp/libnds install
+
 ADD https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.18.tar.gz /tmp/libiconv.tar.gz
 RUN tar -xzf /tmp/libiconv.tar.gz -C /tmp && \
     cd /tmp/libiconv-1.18 && \

@@ -37,3 +37,6 @@
 [submodule "vendor/devkitarm-crtls"]
 	path = vendor/devkitarm-crtls
 	url = https://github.com/Xzonn/devkitarm-crtls.git
+[submodule "vendor/libnds"]
+	path = vendor/libnds
+	url = https://github.com/Xzonn/libnds.git
