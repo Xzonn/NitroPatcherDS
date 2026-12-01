@@ -195,7 +195,7 @@
     "index": 33,
     "key": "game_card.missing.body",
     "original": "Check that the Game Card is inserted, then press A to retry.",
-    "translation": "カードが差し込まれていることを確認し、Aで再試行してください。"
+    "translation": "カードが差し込まれていることを確認し、A で再試行してください。"
   },
   {
     "index": 34,
@@ -453,13 +453,13 @@
     "index": 76,
     "key": "game_card.insert.body",
     "original": "Insert a Game Card, then press A to read it.",
-    "translation": "ゲームカードを差し込み、Aで読み込んでください。"
+    "translation": "ゲームカードを差し込み、A で読み込んでください。"
   },
   {
     "index": 77,
     "key": "game_card.reinsert.body",
     "original": "Remove and reinsert the Game Card, then press A to read it.",
-    "translation": "ゲームカードを抜いて差し直し、Aで読み込んでください。"
+    "translation": "ゲームカードを抜いて差し直し、A で読み込んでください。"
   },
   {
     "index": 78,
@@ -627,7 +627,7 @@
     "index": 105,
     "key": "menu.ap_patch",
     "original": "Current game AP patches: {state}",
-    "translation": "現在のゲームのAPパッチ：{state}"
+    "translation": "現在のゲームの AP パッチ：{state}"
   },
   {
     "index": 106,
@@ -741,7 +741,7 @@
     "index": 124,
     "key": "cheats.prepare_confirmation",
     "original": "The selected patches must be prepared before matching cheats for the patched game. This may take a long time.\n\nPress A to prepare, or B to return.",
-    "translation": "パッチ適用後のゲームに対応するチートを検索するには、選択したパッチの準備が必要です。時間がかかる場合があります。\n\nAで準備を開始、Bで戻ります。"
+    "translation": "パッチ適用後のゲームに対応するチートを検索するには、選択したパッチの準備が必要です。時間がかかる場合があります。\n\nA で準備を開始、B で戻ります。"
   },
   {
     "index": 125,
@@ -759,13 +759,13 @@
     "index": 127,
     "key": "menu.select_rom",
     "original": "Test ROM from SD",
-    "translation": "SDカードのROMをテスト"
+    "translation": "SD カードの ROM をテスト"
   },
   {
     "index": 128,
     "key": "rom_selection.empty",
     "original": "Place original .nds ROMs in nitro-patcher/roms/ on the SD card.",
-    "translation": "元の.nds ROMをSDカードのnitro-patcher/roms/に入れてください。"
+    "translation": "元の .nds ROM を SD カードの nitro-patcher/roms/ に入れてください。"
   },
   {
     "index": 129,
