@@ -27,11 +27,13 @@ uint32_t cluster(const std::string& path, uint32_t* size = nullptr) {
 }
 
 GameLaunchSettings gameLaunchSettings(bool dsiHardware, uint8_t unitCode, const char* gameCode,
-                                      const std::string& language) {
+                                      const std::string& language, int cpuBoost) {
     bool boost = dsiHardware;
     for (const auto& code : twlClockExcludeList)
         if (std::memcmp(gameCode, code, 3) == 0)
             boost = false;
+    if (cpuBoost >= 0)
+        boost = dsiHardware && cpuBoost != 0;
     std::string guiLanguage = language;
     if (language == "zh-hans")
         guiLanguage = "zh-CN";
@@ -73,7 +75,7 @@ void writePatchedLaunch(const np3d::Prepared& prepared, np3d::SourcePtr card, ui
     prepared.rom->read(0, &virtualHeader, sizeof(virtualHeader));
     auto settings =
         gameLaunchSettings(isDSiMode(), virtualHeader.unitCode, reinterpret_cast<const char*>(&launch.cardCode),
-                           ui::languageCodes[ui::currentLanguage()]);
+                           ui::languageCodes[ui::currentLanguage()], ui::boostCpuMode());
     if (sourcePath.empty()) {
         auto& header = *reinterpret_cast<Header*>(prefix.data());
         if (settings.dsiMode) {

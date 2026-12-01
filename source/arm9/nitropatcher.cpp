@@ -387,7 +387,7 @@ int main(int argc, char** argv) {
             prepareDiagnostic();
 #endif
             auto settings = gameLaunchSettings(isDSiMode(), gameHeader->unitCode, gameHeader->gameCode,
-                                               ui::languageCodes[ui::currentLanguage()]);
+                                               ui::languageCodes[ui::currentLanguage()], ui::boostCpuMode());
             TWLMODE = settings.dsiMode;
             TWLCLK = settings.boostCpu;
             if (isDSiMode() && !TWLCLK && (gameHeader->unitCode == 0 || !TWLMODE)) {

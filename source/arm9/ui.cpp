@@ -60,6 +60,7 @@ enum class Command {
     SkipRomMd5,
     LimitOpenFiles,
     UpdateDisplayWhileReading,
+    BoostCpu,
     Cheats,
     ToggleCheat,
     CheatInfo,
@@ -74,6 +75,7 @@ constexpr Text MenuLabels[] = {Text::Cheats,
                                Text::LimitOpenFiles,
 #if !NP3D_SLOT2
                                Text::UpdateDisplayWhileReading,
+                               Text::BoostCpu,
 #endif
                                Text::Original,
                                Text::ChangeCard,
@@ -89,6 +91,7 @@ constexpr Command MenuCommands[] = {Command::Cheats,
                                     Command::LimitOpenFiles,
 #if !NP3D_SLOT2
                                     Command::UpdateDisplayWhileReading,
+                                    Command::BoostCpu,
 #endif
                                     Command::Original,
                                     Command::ChangeCard,
@@ -460,6 +463,10 @@ void render() {
                              fmt::arg("state", tr(updateDisplayWhileReading() < 0 ? Text::Automatic
                                                   : updateDisplayWhileReading()   ? Text::Enabled
                                                                                   : Text::Disabled)))
+                : MenuCommands[index] == Command::BoostCpu
+                    ? format(Text::BoostCpu, fmt::arg("state", tr(boostCpuMode() < 0 ? Text::Default
+                                                                  : boostCpuMode()   ? Text::Enabled
+                                                                                     : Text::Disabled)))
                     : tr(MenuLabels[index]);
             scrollText(1, label, 16, y + 4, 224, state.focus == index);
             hits.push_back({8, y, 240, 20, MenuCommands[index], 0});
@@ -783,6 +790,16 @@ void command(Command value, int argument = 0) {
                 state.settings.updateDisplayWhileReading.erase(state.gameKey);
             else
                 state.settings.updateDisplayWhileReading[state.gameKey] = mode < 0;
+            save();
+        }
+        break;
+    case Command::BoostCpu:
+        if (state.hasCard) {
+            int mode = boostCpuMode();
+            if (mode == 0)
+                state.settings.boostCpu.erase(state.gameKey);
+            else
+                state.settings.boostCpu[state.gameKey] = mode < 0;
             save();
         }
         break;
@@ -1149,6 +1166,10 @@ int limitOpenFiles() {
 int updateDisplayWhileReading() {
     auto found = state.settings.updateDisplayWhileReading.find(state.gameKey);
     return found == state.settings.updateDisplayWhileReading.end() ? -1 : found->second;
+}
+int boostCpuMode() {
+    auto found = state.settings.boostCpu.find(state.gameKey);
+    return found == state.settings.boostCpu.end() ? -1 : found->second;
 }
 void preparing() {
     go(Page::Progress);

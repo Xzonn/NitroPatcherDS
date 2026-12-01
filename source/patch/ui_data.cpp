@@ -192,6 +192,11 @@ Settings loadSettings(const std::string& root) {
         require(cJSON_IsBool(game), "Invalid game display update setting");
         settings.updateDisplayWhileReading[game->string] = cJSON_IsTrue(game);
     }
+    auto boostCpu = cJSON_GetObjectItemCaseSensitive(json.get(), "boostCpu");
+    for (auto game = boostCpu ? boostCpu->child : nullptr; game; game = game->next) {
+        require(cJSON_IsBool(game), "Invalid game CPU boost setting");
+        settings.boostCpu[game->string] = cJSON_IsTrue(game);
+    }
     auto cheats = cJSON_GetObjectItemCaseSensitive(json.get(), "cheats");
     for (auto game = cheats ? cheats->child : nullptr; game; game = game->next) {
         require(cJSON_IsObject(game), "Invalid game cheat selection");
@@ -233,6 +238,9 @@ void saveSettings(const std::string& root, const Settings& settings) {
     auto updateDisplay = cJSON_AddObjectToObject(json.get(), "updateDisplayWhileReading");
     for (const auto& game : settings.updateDisplayWhileReading)
         cJSON_AddBoolToObject(updateDisplay, game.first.c_str(), game.second);
+    auto boostCpu = cJSON_AddObjectToObject(json.get(), "boostCpu");
+    for (const auto& game : settings.boostCpu)
+        cJSON_AddBoolToObject(boostCpu, game.first.c_str(), game.second);
     auto cheats = cJSON_AddObjectToObject(json.get(), "cheats");
     for (const auto& game : settings.cheats) {
         auto entry = cJSON_AddObjectToObject(cheats, game.first.c_str());

@@ -149,7 +149,8 @@ const char* const keys[] = {"patch_list.title",
                             "menu.clear_game_cache",
                             "cache_cleanup.working",
                             "cache_cleanup.done",
-                            "common.default"};
+                            "common.default",
+                            "menu.boost_cpu"};
 static_assert(sizeof(keys) / sizeof(keys[0]) == int(Text::Count));
 using Json = std::unique_ptr<cJSON, decltype(&cJSON_Delete)>;
 Json read(const std::string& path) {

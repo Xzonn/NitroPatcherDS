@@ -804,6 +804,12 @@
     "translation": "기본값"
   },
   {
+    "index": 137,
+    "key": "menu.boost_cpu",
+    "original": "CPU boost: {state}",
+    "translation": "CPU 가속: {state}"
+  },
+  {
     "index": 10001,
     "key": "error.message.card_reset",
     "original": "Cannot reset the Game Card",
@@ -1954,6 +1960,12 @@
     "key": "error.message.cheat_clear",
     "original": "Cannot clear previous cheat codes",
     "translation": "기존 치트 코드를 삭제할 수 없습니다."
+  },
+  {
+    "index": 10522,
+    "key": "error.message.settings_cpu_boost",
+    "original": "Invalid game CPU boost setting",
+    "translation": "게임의 CPU 가속 설정이 유효하지 않습니다."
   },
   {
     "index": 10601,

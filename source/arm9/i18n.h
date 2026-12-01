@@ -139,6 +139,7 @@ enum class Text {
     ClearingCache,
     CacheCleared,
     Default,
+    BoostCpu,
     Count
 };
 extern int LanguageCount;

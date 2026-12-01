@@ -804,6 +804,12 @@
     "translation": "既定"
   },
   {
+    "index": 137,
+    "key": "menu.boost_cpu",
+    "original": "CPU boost: {state}",
+    "translation": "CPU 高速化：{state}"
+  },
+  {
     "index": 10001,
     "key": "error.message.card_reset",
     "original": "Cannot reset the Game Card",
@@ -1954,6 +1960,12 @@
     "key": "error.message.cheat_clear",
     "original": "Cannot clear previous cheat codes",
     "translation": "以前のチートコードを削除できません。"
+  },
+  {
+    "index": 10522,
+    "key": "error.message.settings_cpu_boost",
+    "original": "Invalid game CPU boost setting",
+    "translation": "ゲームの CPU 高速化設定が無効です。"
   },
   {
     "index": 10601,

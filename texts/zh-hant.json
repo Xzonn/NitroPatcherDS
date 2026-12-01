@@ -804,6 +804,12 @@
     "translation": "預設"
   },
   {
+    "index": 137,
+    "key": "menu.boost_cpu",
+    "original": "CPU boost: {state}",
+    "translation": "CPU 加速：{state}"
+  },
+  {
     "index": 10001,
     "key": "error.message.card_reset",
     "original": "Cannot reset the Game Card",
@@ -1954,6 +1960,12 @@
     "key": "error.message.cheat_clear",
     "original": "Cannot clear previous cheat codes",
     "translation": "無法清除原有金手指程式碼。"
+  },
+  {
+    "index": 10522,
+    "key": "error.message.settings_cpu_boost",
+    "original": "Invalid game CPU boost setting",
+    "translation": "遊戲的 CPU 加速設定無效。"
   },
   {
     "index": 10601,
