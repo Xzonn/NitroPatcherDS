@@ -4,6 +4,8 @@ English | [简体中文](README.zh-hans.md)
 
 NitroPatcherDS applies patches to Nintendo DS game cartridges on a 3DS, 2DS, DSi, or a DS / DS Lite with a Slot-2 flashcart that supports DS mode. Games read data from both the cartridge and the storage card, and save directly to the original cartridge.
 
+![Screeshots](assets/images/screenshots.png)
+
 ## Download
 
 Download the package for your console.

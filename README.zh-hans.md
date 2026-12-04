@@ -4,6 +4,8 @@
 
 NitroPatcherDS 可以在 3DS／2DS、DSi，以及支持在 NDS 模式下使用 Slot 2 烧录卡的 DS／DS Lite 上为 NDS 游戏卡带应用补丁。游戏运行时从卡带和存储卡读取内容，存档直接读写原卡带。
 
+![Screeshots](assets/images/screenshots.zh-hans.png)
+
 ## 下载安装包
 
 下载对应主机的压缩包。
